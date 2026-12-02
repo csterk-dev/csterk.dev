@@ -1,7 +1,7 @@
 "use client";
 
 import { Box, Button, type ButtonProps, chakra, Flex, Text } from "@chakra-ui/react";
-import { HEADER_MIN_HEIGHT } from "components/molecules/SiteLayout/HeaderNavbar";
+import { HEADER_MIN_HEIGHT } from "../molecules/SiteLayout/HeaderNavbar";
 import { type FC, useCallback, useEffect, useState } from "react";
 
 interface HeroProps {

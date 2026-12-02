@@ -1,5 +1,5 @@
-import { Box, chakra, Link } from "@chakra-ui/react";
-import { IMAGE_BG_GRADIENT } from "@theme";
+import { Box, Image, Link } from "@chakra-ui/react";
+import { IMAGE_BG_GRADIENT } from "../../theme/definitions/layers.gradients";
 import NextImage from "next/image";
 import NextLink from "next/link";
 import { FC, PropsWithChildren } from "react";
@@ -50,7 +50,7 @@ const ProjectImage: FC<{ src: string; alt?: string, showAlt?: boolean }> = (prop
         }}
         width={1200}
       />
-      {showAlt ? <chakra.p as="figcaption" fontSize="sm" mt={4}>{alt}</chakra.p> : null}
+      {showAlt ? <Box as="figcaption" fontSize="sm" mt={4}>{alt}</Box> : null}
     </Box>
   );
 };
@@ -58,7 +58,7 @@ const ProjectImage: FC<{ src: string; alt?: string, showAlt?: boolean }> = (prop
 const InlineIcon: FC<{ src: string; alt?: string }> = (props) => {
   const { src, alt = "" } = props;
   return (
-    <chakra.img
+    <Image
       alt={alt}
       display="inline"
       height="1.2em"
@@ -76,20 +76,25 @@ export const MDXComponents: Record<string, FC<any>> = {
   InlineIcon,
   strong(props) {
     return (
-      <chakra.span color="accent.secondary" fontWeight="semibold" {...props} />
+      <Box
+        as="span" color="accent.secondary" fontWeight="semibold"
+        {...props} />
     )
   },
   em(props) {
     return (
-      <chakra.span color="text.primary" fontWeight="bold" {...props} />
+      <Box
+        as="span" color="text.primary" fontWeight="bold"
+        {...props} />
     )
   },
   p(props) {
-    return <chakra.p mt={4} {...props} />;
+    return <Box as="p" mt={4} {...props} />;
   },
   ul(props) {
     return (
-      <chakra.ul
+      <Box
+        as="ul"
         listStyleType="disc"
         mb={2}
         mt={4}
@@ -99,7 +104,8 @@ export const MDXComponents: Record<string, FC<any>> = {
   },
   ol(props) {
     return (
-      <chakra.ol
+      <Box
+        as="ol"
         listStyleType="decimal"
         mb={2}
         mt={4}
@@ -108,11 +114,12 @@ export const MDXComponents: Record<string, FC<any>> = {
     );
   },
   li(props) {
-    return <chakra.li {...props} />;
+    return <Box as="li" {...props} />;
   },
   h1(props) {
     return (
-      <chakra.h1
+      <Box
+        as="h1"
         fontFamily="heading"
         fontSize={{
           base: "3xl",
@@ -128,7 +135,8 @@ export const MDXComponents: Record<string, FC<any>> = {
   },
   h2(props) {
     return (
-      <chakra.h2
+      <Box
+        as="h2"
         fontFamily="heading"
         fontSize={{
           base: "2xl",
@@ -144,7 +152,8 @@ export const MDXComponents: Record<string, FC<any>> = {
   },
   h3(props) {
     return (
-      <chakra.h3
+      <Box
+        as="h3"
         fontFamily="heading"
         fontSize={{
           base: "xl",
@@ -160,7 +169,8 @@ export const MDXComponents: Record<string, FC<any>> = {
   },
   h4(props) {
     return (
-      <chakra.h4
+      <Box
+        as="h4"
         fontFamily="heading"
         fontSize={{
           base: "lg",
@@ -176,7 +186,8 @@ export const MDXComponents: Record<string, FC<any>> = {
   },
   blockquote(props) {
     return (
-      <chakra.blockquote
+      <Box
+        as="blockquote"
         bg="surface.raised"
         color="white"
         marginX="-6"
@@ -238,7 +249,11 @@ export const MDXComponents: Record<string, FC<any>> = {
   //   );
   // },
   hr(props) {
-    return <chakra.hr borderColor="border.solid" my={4} {...props} />;
+    return (
+      <Box
+        as="hr" borderColor="border.solid" my={4}
+        {...props} />
+    );
   },
   code(props) {
     if (typeof props.children === "string") {
@@ -249,7 +264,8 @@ export const MDXComponents: Record<string, FC<any>> = {
   table(props) {
     return (
       <Box my={6} overflowX="auto" width="100%">
-        <chakra.table
+        <Box
+          as="table"
           borderColor="surface.border"
           borderWidth="1px"
           fontSize={{
@@ -265,7 +281,8 @@ export const MDXComponents: Record<string, FC<any>> = {
   },
   thead(props) {
     return (
-      <chakra.thead
+      <Box
+        as="thead"
         bg="surface.raised"
         {...props}
       />
@@ -273,15 +290,17 @@ export const MDXComponents: Record<string, FC<any>> = {
   },
   tbody(props) {
     return (
-      <chakra.tbody
+      <Box
+        as="tbody"
         {...props}
       />
     );
   },
   tr(props) {
     return (
-      <chakra.tr
+      <Box
         _last={{ borderBottomWidth: 0 }}
+        as="tr"
         borderBottomWidth="1px"
         borderColor="surface.border"
         {...props}
@@ -290,7 +309,8 @@ export const MDXComponents: Record<string, FC<any>> = {
   },
   th(props) {
     return (
-      <chakra.th
+      <Box
+        as="th"
         borderBottomWidth="1px"
         borderColor="surface.border"
         color="text.primary"
@@ -315,7 +335,8 @@ export const MDXComponents: Record<string, FC<any>> = {
   },
   td(props) {
     return (
-      <chakra.td
+      <Box
+        as="td"
         color="text.secondary"
         px={{
           base: 3,

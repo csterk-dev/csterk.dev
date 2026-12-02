@@ -1,6 +1,6 @@
 import { GetServerSideProps } from "next";
 import { BASE_URL } from "@constants";
-import { allProjects } from "@contentlayer/generated";
+import { projects as allProjects } from "@velite";
 import dayjs from "dayjs";
 
 

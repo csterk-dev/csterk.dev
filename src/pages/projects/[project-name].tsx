@@ -1,7 +1,7 @@
 import { Box, Container } from "@chakra-ui/react";
-import { allProjects, type Project } from "@contentlayer/generated";
+import { projects as allProjects, type Project } from "@velite";
 import dayjs from "dayjs";
-import { useMDXComponent } from "next-contentlayer/hooks";
+import { getMDXComponent } from "@utils";
 import { GetStaticPaths, GetStaticProps } from "next";
 import { MDXComponents, SEOConfig } from "@atoms";
 import { ProjectHero } from "@molecules";
@@ -25,7 +25,7 @@ type ProjectPageProps = {
 };
 
 const ProjectPage = ({ project }: ProjectPageProps) => {
-  const MDXContent = useMDXComponent(project.body.code);
+  const MDXContent = useMemo(() => getMDXComponent(project.code), [project.code]);
 
   const projectUrl = `${BASE_URL}/projects/${project.slug}`;
   const imageUrl = project.image ? (project.image.startsWith("http") ? project.image : `${BASE_URL}${project.image}`) : undefined;
@@ -70,7 +70,7 @@ const ProjectPage = ({ project }: ProjectPageProps) => {
             mt={10}
             mx="auto"
             publishedDate={useMemo(() => project.date ? dayjs(project.date).format("D MMM YYYY") : undefined, [project.date])}
-            readingTimeMinutes={useMemo(() => readingTimeMinutes(project.body.raw), [project.body.raw])}
+            readingTimeMinutes={useMemo(() => readingTimeMinutes(project.raw), [project.raw])}
             tags={project.tags}
             title={project.title}
           />
