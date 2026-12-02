@@ -19,7 +19,7 @@ const TRIGGERS = [
 /**
  * Flags a section `data-in` once its trigger is far enough up the screen, which starts its entrance (see home.css).
  * The entrance states only apply after `data-motion` is set, so the page is complete without JavaScript.
- * A trigger already above the viewport (a jump straight to a later section) counts as reached.
+ * Elements marked `data-reveal` flag once half of them is on screen. A trigger already above the viewport (a jump straight to a later section) counts as reached.
  */
 export const HomeMotion = () => {
   useEffect(() => {
@@ -35,7 +35,15 @@ export const HomeMotion = () => {
         el.setAttribute("data-in", "");
         return false;
       });
-      if (pending.length === 0) window.removeEventListener("scroll", check);
+
+      // Everything else flags once half of it is on screen.
+      const unrevealed = document.querySelectorAll("[data-reveal]:not([data-in])");
+      unrevealed.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top + rect.height * 0.5 < window.innerHeight) el.setAttribute("data-in", "");
+      });
+
+      if (pending.length === 0 && document.querySelector("[data-reveal]:not([data-in])") === null) window.removeEventListener("scroll", check);
     };
 
     check();

@@ -140,3 +140,78 @@
     transform: none;
   }
 }
+
+/* Selected work: laptops drawn in CSS. The lid opens when the nearest [data-reveal] is flagged data-in. */
+.lap-wrap {
+  perspective: 2200px;
+  perspective-origin: 50% 0%;
+}
+
+.lap-in,
+.lap-hover {
+  transform-style: preserve-3d;
+}
+
+.lap-hover {
+  transition: transform 0.3s ease-out;
+}
+
+.lid {
+  transform-origin: 50% 100%;
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  /* Opacity sits on the perspective wrapper: below 1 on a preserve-3d element it flattens the lid. */
+  html[data-motion] [data-reveal] .lap-wrap {
+    opacity: 0;
+    transition: opacity 0.9s ease-out 0.15s;
+  }
+
+  html[data-motion] [data-reveal] .lid {
+    transform: rotateX(-75deg);
+    transition: transform 1.4s cubic-bezier(0.25, 0.8, 0.25, 1) 0.15s;
+  }
+
+  html[data-motion] [data-reveal][data-in] .lap-wrap {
+    opacity: 1;
+  }
+
+  html[data-motion] [data-reveal][data-in] .lid {
+    transform: none;
+  }
+
+  .proj:hover .lap-hover {
+    transform: scale(1.01);
+  }
+
+  html[data-motion] .posts [data-reveal] {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  html[data-motion] .posts [data-reveal][data-in] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Contact: the traces either side of the button draw in toward it. */
+  html[data-motion] .bookend .ct {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
+  }
+
+  html[data-motion] .bookend[data-in] .ct {
+    stroke-dashoffset: 0;
+  }
+
+  html[data-motion] .bookend .cn {
+    opacity: 0;
+    transition: opacity 0.4s ease-out 1.25s;
+  }
+
+  html[data-motion] .bookend[data-in] .cn {
+    opacity: 1;
+  }
+}

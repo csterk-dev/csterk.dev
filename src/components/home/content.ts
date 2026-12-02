@@ -76,3 +76,117 @@ export const HOME_STEPS = [
     body: "Once the prototype is signed off, I build the front end with the team on a shared design system, so new screens look and behave the same as the product grows."
   }
 ];
+
+export type WorkItem = {
+  key: string;
+  title: string;
+  tags: string[];
+  body: string;
+  image?: {
+    src: string;
+    alt: string;
+  };
+  /** Internal case study route or external URL. Without one the card is not a link. */
+  href?: string;
+  linkLabel?: string;
+};
+
+/** The two feature rows. The second sits mirrored on desktop. */
+export const WORK_FEATURED: WorkItem[] = [
+  {
+    key: "pocket-support",
+    title: "Pocket Support",
+    tags: ["Product design", "NDIS", "iOS, Android and web"],
+    body: "An NDIS coordination app and provider portal. I designed it and built most of the front end with the USE team. The app ran from 2022 until it was retired in 2026.",
+    image: {
+      src: "/static/images/work/pocket.png",
+      alt: "Pocket Support home page"
+    }
+  },
+  {
+    key: "use-software",
+    title: "USE Software website",
+    tags: ["Design system", "Web", "Print"],
+    body: "The website for the company I work at. I designed it and keep building on it, from the design system through to the print pieces that go with it.",
+    image: {
+      src: "/static/images/work/use-software-home.png",
+      alt: "USE Software home page"
+    },
+    href: "/projects/use-software-rebrand",
+    linkLabel: "Read the story"
+  }
+];
+
+/** Write-ups still to come: the screen shows an "In progress" panel. */
+export const WORK_IN_PROGRESS: WorkItem[] = [
+  {
+    key: "reo-connect",
+    title: "Reo Connect",
+    tags: ["Front-end development", "Web and mobile"],
+    body: "A platform where concreters order materials for a job. I worked with the client's designer and built the web and mobile versions together."
+  },
+  {
+    key: "reporting-platform",
+    title: "A reporting platform",
+    tags: ["Product design", "Prototyping", "Data"],
+    body: "Reporting software for a business whose process no ready-made product fitted. I designed it and helped build it with the team. Reports that took five hours now take about five minutes."
+  }
+];
+
+export const WORK_MORE: WorkItem[] = [
+  {
+    key: "jukebox",
+    title: "R-Jukebox",
+    tags: ["Raspberry Pi", "Web", "Side project"],
+    body: "My answer to being the office DJ: a Raspberry Pi jukebox anyone on the Wi-Fi can queue songs to from their own device.",
+    image: {
+      src: "/static/images/work/jukebox.png",
+      alt: "R-Jukebox now playing screen"
+    },
+    href: "/projects/jukebox",
+    linkLabel: "Read the story"
+  },
+  {
+    key: "audit-tool",
+    title: "Website audit tool",
+    tags: ["Sterk Labs", "Web", "Tool"],
+    body: "A free tool I built for Sterk Labs that checks a site's speed, accessibility, best practices and SEO, with the results in plain English.",
+    image: {
+      src: "/static/images/work/audit.png",
+      alt: "Sterk Labs website audit tool"
+    },
+    href: "https://audit.sterklabs.com.au",
+    linkLabel: "Try it"
+  }
+];
+
+export const ABOUT_PARAGRAPHS = [
+  "Growing up as a musician and filmmaker, I always had a creative spark, and it led me into graphics, multimedia and eventually code. Music and film let me craft experiences people hear and watch, and code is the medium I use now to craft ones people use.",
+  "Video games were part of it the whole way: I wanted to know how they were made and what happened behind the scenes, and that pushed me to learn how software works. I studied Computer Science and Creative Industries at QUT.",
+  "Since 2022 I've been at USE Software, where I now lead front-end development. Over the past year I've moved further into design across the whole product, from the first flows through to the marketing site and its copywriting.",
+  "At work, people often bring me a requirement and ask for my perspective. Sometimes we think it through together there and then, and other times I sketch up a few options first, which I enjoy as much as the build.",
+  "Outside work I play drums and train at the gym. When I get the chance I'm out on the motorbike around South-East Queensland and Northern NSW, or dabbling in film."
+];
+
+export const ABOUT_CREDENTIALS = [
+  {
+    year: "2026",
+    title: "Google Analytics certification",
+    issuer: "Google Skillshop"
+  },
+  {
+    year: "2022",
+    title: "Double degree, IT (Computer Science) and Creative Industries (Music & Sound)",
+    issuer: "QUT"
+  },
+  {
+    year: "2018",
+    title: "Diploma in Music Performance (AMusA), drums",
+    issuer: "RSL"
+  },
+  {
+    year: "2018",
+    title: "Certificate III in Screen and Media",
+    issuer: "Workskills"
+  }
+];

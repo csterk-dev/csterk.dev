@@ -1,6 +1,6 @@
 import { createSystem, defaultConfig } from "@chakra-ui/react";
 import { animations, colors, fonts, keyframes, semanticTokens, shadows, textStyles } from "./definitions";
-import { buttonRecipe, cardSlotRecipe, dividerRecipe, fieldSlotRecipe, sectionSlotRecipe } from "./recipes";
+import { buttonRecipe } from "./recipes";
 
 /** 
  * The apps design system.
@@ -58,16 +58,8 @@ const system = createSystem(defaultConfig, {
   },
   theme: {
     keyframes,
-    recipes: {
-      button: buttonRecipe,
-      divider: dividerRecipe
-    },
+    recipes: { button: buttonRecipe },
     semanticTokens,
-    slotRecipes: {
-      card: cardSlotRecipe,
-      field: fieldSlotRecipe,
-      section: sectionSlotRecipe
-    },
     textStyles,
     tokens: {
       animations,

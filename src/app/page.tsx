@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
 import "../styles/home.css";
-import { JsonLd } from "../components/atoms/JsonLd";
+import { About } from "../components/home/About";
+import { Contact } from "../components/home/Contact";
 import { Hero } from "../components/home/Hero";
 import { HomeMotion } from "../components/home/HomeMotion";
 import { HowIWork } from "../components/home/HowIWork";
 import { Statement } from "../components/home/Statement";
 import { WhereIHelp } from "../components/home/WhereIHelp";
-import { HomeContent } from "../components/templates/HomeContent";
-import { PERSON_STRUCTURED_DATA, SITE_NAME, WEBSITE_STRUCTURED_DATA } from "../constants/site.config";
+import { Work } from "../components/home/Work";
+import { Writing } from "../components/home/Writing";
+import { JsonLd } from "../components/atoms/JsonLd";
+import { DEFAULT_SEO_CONFIG, PERSON_STRUCTURED_DATA, WEBSITE_STRUCTURED_DATA } from "../constants/site.config";
+import { hasPublishedWriting, publishedWriting } from "../content";
 
 export const metadata: Metadata = {
   // The layout title template does not apply to a page in the same segment.
-  title: { absolute: `Home | ${SITE_NAME}` }
+  title: { absolute: DEFAULT_SEO_CONFIG.title }
 };
+
+const LATEST_POSTS = 3;
 
 const Home = () => (
   <>
@@ -23,7 +29,10 @@ const Home = () => (
     <Statement />
     <WhereIHelp />
     <HowIWork />
-    <HomeContent />
+    <Work />
+    <About />
+    {hasPublishedWriting ? <Writing posts={[...publishedWriting].sort((a, b) => b.date.localeCompare(a.date)).slice(0, LATEST_POSTS)} /> : null}
+    <Contact />
   </>
 );
 
