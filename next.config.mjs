@@ -1,5 +1,44 @@
 import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from "next/constants.js";
 
+// `'unsafe-inline'` covers Next's inline bootstrap and the theme script (nonces would make every page dynamic) and Emotion's runtime style tags.
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
+  "font-src 'self'",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests"
+].join("; ");
+
+// Strict-Transport-Security is not set here: Vercel sends it.
+const securityHeaders = [
+  {
+    key: "Content-Security-Policy",
+    value: csp
+  },
+  {
+    key: "X-Frame-Options",
+    value: "DENY"
+  },
+  {
+    key: "X-Content-Type-Options",
+    value: "nosniff"
+  },
+  {
+    key: "Referrer-Policy",
+    value: "strict-origin-when-cross-origin"
+  },
+  {
+    key: "Permissions-Policy",
+    value: "geolocation=(), microphone=(), camera=()"
+  }
+];
+
 /** @type {(phase: string) => Promise<import('next').NextConfig>} */
 export default async (phase) => {
   // Velite compiles the content before Next starts; it keeps watching in dev.
@@ -7,7 +46,10 @@ export default async (phase) => {
   if (!process.env.VELITE_STARTED && (isDev || phase === PHASE_PRODUCTION_BUILD)) {
     process.env.VELITE_STARTED = "1";
     const { build } = await import("velite");
-    await build({ watch: isDev, clean: !isDev });
+    await build({
+      watch: isDev,
+      clean: !isDev 
+    });
   }
 
   return {
@@ -23,6 +65,15 @@ export default async (phase) => {
         }
       ]
     },
+    // The dev server needs `unsafe-eval` and a WebSocket, so headers apply to built output only.
+    ...(isDev ? {} : {
+      headers: () => Promise.resolve([
+        {
+          source: "/(.*)",
+          headers: securityHeaders
+        }
+      ])
+    }),
     transpilePackages: []
   };
 };
