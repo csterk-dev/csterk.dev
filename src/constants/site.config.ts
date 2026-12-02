@@ -90,9 +90,9 @@ export const PERSON_STRUCTURED_DATA = {
   "@type": "Person",
   name: SITE_OWNER,
   url: BASE_URL,
-  image: `${BASE_URL}/static/images/chris.png`,
-  jobTitle: "Front-End Developer & Product Designer",
-  description: "Front-End Developer and Product Designer with a double degree in Computer Science and Creative Industries (Music & Sound). Specializes in React, TypeScript, Next.js, and modern web technologies.",
+  image: `${BASE_URL}/static/images/chris-avatar-teal.png`,
+  jobTitle: "Product designer and lead front-end developer",
+  description: "Product designer and lead front-end developer on the Gold Coast, with a double degree in Computer Science and Creative Industries (Music & Sound). Specialises in React, TypeScript, Next.js and modern web technologies.",
   alumniOf: {
     "@type": "EducationalOrganization",
     name: "Queensland University of Technology"

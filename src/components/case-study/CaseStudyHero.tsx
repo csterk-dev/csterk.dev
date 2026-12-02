@@ -3,7 +3,7 @@ import type { FC } from "react";
 import { Tag } from "../ui/Tag";
 import { BackToWork } from "./BackToWork";
 
-const AVATAR_SRC = "/static/images/chris-avatar.png";
+const AVATAR_SRC = "/static/images/chris-avatar-teal.png";
 
 type CaseStudyHeroProps = {
   /** The project's name. Shown as a label above the headline when a headline is set, otherwise it is the headline. */

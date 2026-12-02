@@ -72,7 +72,7 @@ const RootLayout = ({ children }: { children: ReactNode; }) => {
   return (
     // suppressHydrationWarning is required by next-themes, which sets the theme class on <html>. It only applies one level deep.
     <html
-      className={`${OpenSans.variable} ${Anta.variable}`} data-scroll-behavior="smooth" lang="en"
+      className={`${OpenSans.variable} ${Anta.variable}`} data-scroll-behavior="smooth" lang="en-AU"
       suppressHydrationWarning>
       <body>
         {GA_STREAM_ID ? <GoogleAnalytics gaId={GA_STREAM_ID} /> : null}

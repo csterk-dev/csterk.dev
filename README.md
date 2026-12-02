@@ -63,7 +63,7 @@ Velite compiles everything in `content/` when you run `pnpm dev` or `pnpm build`
 
 This project features a custom design system built with Chakra UI v3, including:
 
-- Custom color tokens and semantic colors
+- Custom colour tokens and semantic colours
 - Typography system with the Anta and Open Sans fonts
 - Animation tokens for consistent motion design
 - Custom component recipes for `Button`, `Card`, `Section`, and more
@@ -99,14 +99,14 @@ Theme configuration can be found in `/src/theme/`. The path aliases `@constants`
 
 ## 🧰 Key Features
 
-- Responsive design optimized for all devices
+- Responsive design optimised for all devices
 - Dark theme
 - MDX case studies with a validated template, an in-page outline and a next-study card
 - Custom animations and view-transition fades between pages
-- SEO optimized with structured data
+- SEO optimised with structured data
 - Accessible UI components
 
-## 📄 License
+## 📄 Licence
 
 As usual, you're welcome to use this code as inspiration for your own projects - but please do not copy the code directly.
 

@@ -27,13 +27,13 @@ Writing should feel like the UI reads: calm, spacious, confident. If a sentence 
 
 ---
 
-## 3. Color System
+## 3. Colour System
 
-All colors are exposed as semantic tokens. **Always reach for a semantic token first** — raw palette tokens are a fallback for one-off art direction.
+All colours are exposed as semantic tokens. **Always reach for a semantic token first** — raw palette tokens are a fallback for one-off art direction.
 
 ### 3.1 Raw Palettes
 
-#### `neutral.*` — Cool obsidian scale (secondary color)
+#### `neutral.*` — Cool obsidian scale (secondary colour)
 
 
 | Token           | Hex       | Typical role                         |
@@ -52,7 +52,7 @@ All colors are exposed as semantic tokens. **Always reach for a semantic token f
 | `neutral.950`   | `#090B0F` | `surface.canvas`                     |
 
 
-#### `brand.*` — Futuristic teal scale (primary color)
+#### `brand.*` — Futuristic teal scale (primary colour)
 
 
 | Token       | Hex       | Typical role                        |
@@ -100,7 +100,7 @@ Every role below has **exactly one** canonical token — if a token exists, it i
 
 #### `accent.*` — Brand application & interactive states
 
-One group covers both the accent color and its interactive states, so there is no second place to look.
+One group covers both the accent colour and its interactive states, so there is no second place to look.
 
 
 | Token              | Resolves to             | Role                                                 |
@@ -108,11 +108,11 @@ One group covers both the accent color and its interactive states, so there is n
 | `accent.primary`   | `brand.400` (`#2ED3C4`) | Primary CTAs, focus indicators, key emphasis         |
 | `accent.secondary` | `brand.100` (`#CFFAF4`) | Secondary highlights, dividers, decorative HUD lines |
 | `accent.subtle`    | `brand.700` (`#0B7E7D`) | Low-energy accent borders                            |
-| `accent.hover`     | `brand.200` (`#9FF2E8`) | Hover fill / text color for any accent element       |
+| `accent.hover`     | `brand.200` (`#9FF2E8`) | Hover fill / text colour for any accent element      |
 | `accent.active`    | `brand.300` (`#64E5D6`) | Pressed / active state for any accent element        |
 
 
-### 3.3 Color Usage Rules
+### 3.3 Colour Usage Rules
 
 - **Do** use semantic tokens (`surface.raised`, `text.primary`, `accent.primary`) — never hardcode hex.
 - **Do** anchor pages with the global teal-radial gradient on `#090B0F`; do not redefine the page background.
