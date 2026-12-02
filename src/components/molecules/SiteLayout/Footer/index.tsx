@@ -1,11 +1,17 @@
 import { Flex, HStack, Link, Stack, StackProps, Text, VStack } from "@chakra-ui/react";
 import { FC } from "react";
 import NextLink from "next/link";
-import { SITE_NAV_ITEMS, SITE_SOCIAL_ITEMS, STERK_LABS_URLS } from "@constants";
+import { SITE_NAV_ITEMS, SITE_SOCIAL_ITEMS, STERK_LABS_URLS } from "../../../../constants/site.config";
 import { FooterLinksGroup } from "./LinksGroup";
-import { Container } from "@atoms";
+import { Container } from "../../../atoms/Container";
 import { projects as allProjects } from "@velite";
 
+
+/** Icons are components, which cannot cross the server/client boundary. The links group only needs the label and href. */
+const toPlainLinks = (items: LinkItem[]) => items.map(({ label, href }) => ({
+  label,
+  href
+}));
 
 export const Footer: FC<StackProps> = (props) => {
 
@@ -38,7 +44,7 @@ export const Footer: FC<StackProps> = (props) => {
               Pages
             </Text>
 
-            <FooterLinksGroup links={SITE_NAV_ITEMS} />
+            <FooterLinksGroup links={toPlainLinks(SITE_NAV_ITEMS)} />
 
             <Text
               fontSize="lg"
@@ -70,7 +76,7 @@ export const Footer: FC<StackProps> = (props) => {
               Socials
             </Text>
 
-            <FooterLinksGroup links={SITE_SOCIAL_ITEMS} />
+            <FooterLinksGroup links={toPlainLinks(SITE_SOCIAL_ITEMS)} />
 
             <Text
               color="text.secondary"

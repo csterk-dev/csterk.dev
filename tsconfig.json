@@ -25,9 +25,6 @@
       "@organisms": [
         "./src/components/organisms"
       ],
-      "@pages": [
-        "./src/pages"
-      ],
       "@templates": [
         "./src/components/templates"
       ],

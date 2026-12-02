@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, Flex, Grid, HStack, IconButton, StackProps, VisuallyHidden } from "@chakra-ui/react";
 import { FiExternalLink } from "react-icons/fi";
 import { usePathname } from "next/navigation";
