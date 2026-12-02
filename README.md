@@ -6,17 +6,17 @@ Personal portfolio website showcasing my work as a Front-End Developer and Produ
 
 ## 🚀 Tech Stack
 
-- **Framework**: [Next.js 15](https://nextjs.org/) with TypeScript
+- **Framework**: [Next.js 16](https://nextjs.org/) and React 19, with TypeScript
 - **UI Library**: [Chakra UI v3](https://chakra-ui.com/)
-- **Content**: [Velite](https://velite.js.org/) for MDX-based projects
+- **Content**: MDX compiled by [Velite](https://velite.js.org/), with images that sit beside each post
 - **Deployment**: [Vercel](https://vercel.com/)
 
 ## 🛠️ Development
 
 ### Prerequisites
 
-- Node.js 20+ (see `.nvmrc` for exact version)
-- Yarn package manager
+- Node.js 24 (see `.nvmrc`)
+- [pnpm](https://pnpm.io/) 11. The exact version is pinned in `package.json`, so `corepack enable` picks it up
 
 ### Getting Started
 
@@ -44,25 +44,32 @@ pnpm dev
 - `pnpm build` - Build for production
 - `pnpm start` - Start production server
 - `pnpm lint` - Run ESLint with auto-fix
+- `pnpm build:dry` - Type-check without building (run `pnpm theme` first so the Chakra typings are current)
 - `pnpm theme` - Generate Chakra UI theme typings
 - `pnpm theme:watch` - Watch mode for theme typings
+
+### Content
+
+Velite compiles everything in `content/` when you run `pnpm dev` or `pnpm build`, and keeps watching in dev. It writes typed data to `.velite/` and copies images that sit beside a post to `public/static/content/`. Both are generated and git-ignored. Frontmatter is validated against the schema in `velite.config.ts`, so a missing or mistyped field fails the build.
 
 ## 🎨 Design System
 
 This project features a custom design system built with Chakra UI v3, including:
 
 - Custom color tokens and semantic colors
-- Typography system with Barlow and Barlow Condensed fonts
+- Typography system with the Anta and Open Sans fonts
 - Animation tokens for consistent motion design
 - Custom component recipes for `Button`, `Card`, `Section`, and more
 - Responsive design with mobile-first approach
 
-Theme configuration can be found in `/src/theme/`.
+Theme configuration can be found in `/src/theme/`. Path aliases such as `@atoms` and `@theme` are defined in `tsconfig.json`, relative to the repo root.
 
 ## 📝 Project Structure
 
 ```
-├── content/              # MDX content for projects
+├── content/              # MDX content (projects, and writing when published)
+├── velite/               # Velite plugins
+├── velite.config.ts      # Content collections and their frontmatter schema
 ├── public/
 │   └── static/          # Static assets (images, logos, vectors)
 ├── src/
@@ -72,7 +79,7 @@ Theme configuration can be found in `/src/theme/`.
 │   │   ├── organisms/   # Complex components
 │   │   └── templates/   # Page templates
 │   ├── constants/       # Site configuration
-│   ├── pages/          # Next.js pages
+│   ├── pages/           # Next.js pages
 │   ├── theme/          # Chakra UI theme config
 │   ├── types/          # TypeScript type definitions
 │   └── utils/          # Utility functions and hooks
@@ -81,7 +88,7 @@ Theme configuration can be found in `/src/theme/`.
 ## 🧰 Key Features
 
 - Responsive design optimized for all devices
-- Dark mode support
+- Dark theme
 - MDX-based project showcase
 - Custom animations and transitions
 - SEO optimized with structured data
