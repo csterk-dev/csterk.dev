@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleView } from "../../../components/templates/ArticleView";
+import { DEFAULT_SEO_CONFIG } from "../../../constants/site.config";
 import { publishedWriting } from "../../../content";
 
 type PostPageProps = {
@@ -24,6 +25,14 @@ export const generateMetadata = async ({ params }: PostPageProps): Promise<Metad
       title: post.title,
       description: post.description,
       type: "article",
+      images: [
+        {
+          url: DEFAULT_SEO_CONFIG.ogImage.url,
+          width: DEFAULT_SEO_CONFIG.ogImage.width,
+          height: DEFAULT_SEO_CONFIG.ogImage.height,
+          alt: post.title
+        }
+      ],
       publishedTime: post.date,
       tags: post.tags
     }

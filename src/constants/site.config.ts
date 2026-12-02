@@ -63,7 +63,7 @@ export const DEFAULT_SEO_CONFIG = {
   description: "Product designer and lead front-end developer on the Gold Coast. I get to know your team's work, then design the software and build its front end.",
   title: "Chris Sterkenburg | Product designer and lead front-end developer",
   ogImage: {
-    url: `${BASE_URL}/static/images/og-image.png`,
+    url: `${BASE_URL}/static/images/og/home.png`,
     width: 1200,
     height: 630
   }

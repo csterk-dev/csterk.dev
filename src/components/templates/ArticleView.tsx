@@ -46,7 +46,7 @@ export const ArticleView = ({ title, description, image, date, tags, raw, code, 
               name: SITE_OWNER,
               logo: {
                 "@type": "ImageObject",
-                url: `${BASE_URL}/static/images/og-image.png`
+                url: `${BASE_URL}/static/images/chris-avatar.png`
               }
             }
           }}
