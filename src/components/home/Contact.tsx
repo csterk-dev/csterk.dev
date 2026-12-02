@@ -10,7 +10,7 @@ type Bookend = {
   node: [number, number];
 };
 
-const Bookends = ({ id, width, height, bookends, animate }: { id: string; width: number; height: number; bookends: Bookend[]; animate: boolean; }) => (
+const Bookends = ({ id, width, height, bookends }: { id: string; width: number; height: number; bookends: Bookend[]; }) => (
   <svg
     aria-hidden="true"
     height={height}
@@ -30,14 +30,14 @@ const Bookends = ({ id, width, height, bookends, animate }: { id: string; width:
     {bookends.map(({ path, node: [cx, cy] }) => (
       <g key={path}>
         <path
-          className={animate ? "ct" : undefined} d={path} fill="none"
+          className="ct" d={path} fill="none"
           pathLength={1} stroke="#2ED3C4" strokeLinecap="round"
           strokeLinejoin="round" strokeOpacity="0.18" strokeWidth="8" />
         <path
-          className={animate ? "ct" : undefined} d={path} fill="none"
+          className="ct" d={path} fill="none"
           pathLength={1} stroke={`url(#${id})`} strokeLinecap="round"
           strokeLinejoin="round" strokeWidth="2" />
-        <g className={animate ? "cn" : undefined}>
+        <g className="cn">
           <circle
             cx={cx} cy={cy} fill="#090B0F"
             r="7" stroke={`url(#${id})`} strokeWidth="2" />
@@ -61,17 +61,6 @@ const DESKTOP_BOOKENDS: Bookend[] = [
   }
 ];
 
-const PHONE_BOOKENDS: Bookend[] = [
-  {
-    path: "M0 44H22L38 28H89",
-    node: [89, 28]
-  },
-  {
-    path: "M390 44H368L352 28H301",
-    node: [301, 28]
-  }
-];
-
 const Route = ({ label, name, href }: { label: string; name: string; href: string; }) => (
   <Box
     alignItems="center"
@@ -81,17 +70,29 @@ const Route = ({ label, name, href }: { label: string; name: string; href: strin
     flexDirection="column"
     fontSize="14px"
     gap="4px"
-    justifyContent="center"
+    justifyContent={{
+      base: "flex-start",
+      lg: "center"
+    }}
     lineHeight={1.5}
     minH="44px"
     asChild
   >
     <a href={href} rel="noopener noreferrer" target="_blank">
-      <Box as="span" color="text.muted">{label}</Box>
+      <Box
+        as="span" color="text.muted" order={{
+          base: 2,
+          lg: 0
+        }}>
+        {label}
+      </Box>
       <Box
         _groupHover={{ color: "accent.primary" }} alignItems="center" as="span"
         color="text.secondary" display="inline-flex" fontWeight="medium"
-        gap="6px" transition="color 0.2s">
+        gap="6px" order={{
+          base: 1,
+          lg: 0
+        }} transition="color 0.2s">
         {name}
         <FiExternalLink aria-hidden="true" size={10} />
       </Box>
@@ -140,7 +141,7 @@ export const Contact = () => (
     >
       <Bookends
         bookends={DESKTOP_BOOKENDS} height={560} id="contactTealDesktop"
-        width={1440} animate />
+        width={1440} />
     </Box>
 
     <Box maxW="640px" mx="auto" position="relative">
@@ -165,27 +166,13 @@ export const Contact = () => (
       </Text>
 
       <Box
-        alignItems="center" display="flex" h={{
-          base: "56px",
-          lg: "auto" 
-        }}
-        justifyContent="center" mt={{
+        display="flex"
+        justifyContent="center"
+        mt={{
           base: 8,
           lg: 10 
-        }} position="relative">
-        <Box
-          aria-hidden="true"
-          hideFrom="lg"
-          left="50%"
-          ml="-195px"
-          pointerEvents="none"
-          position="absolute"
-          top={0}
-        >
-          <Bookends
-            animate={false} bookends={PHONE_BOOKENDS} height={56}
-            id="contactTealPhone" width={390} />
-        </Box>
+        }}
+      >
         <Button
           fontSize="18px" h="auto" px={{
             base: 8,
@@ -197,34 +184,24 @@ export const Contact = () => (
       </Box>
 
       <Box
-        alignItems="center"
-        display={{
-          base: "flex",
-          lg: "grid" 
-        }}
-        flexDirection="column"
+        alignItems="start"
+        display="grid"
         gap={{
-          base: 4,
+          base: 6,
           lg: 10 
         }}
-        gridTemplateColumns={{ lg: "minmax(0, 1fr) 1px minmax(0, 1fr)" }}
+        gridTemplateColumns="minmax(0, 1fr) 1px minmax(0, 1fr)"
+        maxW="480px"
         mt={{
-          base: 14,
+          base: 12,
           lg: "72px"
         }}
         mx="auto"
-        w={{ lg: "480px" }}
       >
         <Route href={USE_SOFTWARE_URL} label="Apps & custom software" name="USE Software" />
         <Box
-          alignSelf={{ lg: "stretch" }} aria-hidden="true" background="surface.border"
-          h={{
-            base: "1px",
-            lg: "auto" 
-          }} w={{
-            base: "40px",
-            lg: "1px" 
-          }} />
+          alignSelf="stretch" aria-hidden="true" background="surface.border"
+          w="1px" />
         <Route href={STERK_LABS_URLS} label="Websites & audits" name="Sterk Labs" />
       </Box>
     </Box>

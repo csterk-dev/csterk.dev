@@ -18,7 +18,7 @@ export const HOME_FACTS = [
   }
 ];
 
-/** Order is reading order. `delay` staggers the entrance, bottom row first. */
+/** Order is reading order. `delay` staggers the entrance: the top two cards, then the bottom three. */
 export const HOME_HELP_AREAS = [
   {
     key: "prototyping",
@@ -26,7 +26,7 @@ export const HOME_HELP_AREAS = [
     title: "Working out what to build",
     body: "When a client's process doesn't fit any ready-made tool, I map how their work flows and turn it into a prototype they can click through and react to.",
     linkLabel: "See it in the reporting platform",
-    delay: "0.36s"
+    delay: "0s"
   },
   {
     key: "ui-ux",
@@ -34,7 +34,7 @@ export const HOME_HELP_AREAS = [
     title: "Requirements into flows",
     body: "When a new requirement comes in, I help the team work out the screens and interactions behind it, often by sketching a few options and comparing them together.",
     linkLabel: "See it in Pocket Support",
-    delay: "0.48s"
+    delay: "0.12s"
   },
   {
     key: "front-end",
@@ -42,7 +42,7 @@ export const HOME_HELP_AREAS = [
     title: "From phone to desktop",
     body: "On a recent ordering platform, the client's designer had drawn the flows for mobile. I worked alongside him to figure out where each step belonged on web, then built the web and mobile versions on the same design system.",
     linkLabel: "See it in Reo Connect",
-    delay: "0s"
+    delay: "0.45s"
   },
   {
     key: "performance",
@@ -50,7 +50,7 @@ export const HOME_HELP_AREAS = [
     title: "Keeping reports quick",
     body: "Some screens show a lot of data at once, so I work with the team to keep those reports quick to load and scroll through.",
     linkLabel: "See it in the reporting platform",
-    delay: "0.12s"
+    delay: "0.57s"
   },
   {
     key: "collaboration",
@@ -58,7 +58,7 @@ export const HOME_HELP_AREAS = [
     title: "Someone to run ideas past",
     body: "The team often runs an idea for a flow or an interaction past me first, and we work it out together until it's clear. I also enjoy helping newer designers and developers find their feet.",
     linkLabel: undefined,
-    delay: "0.24s"
+    delay: "0.69s"
   }
 ];
 

@@ -2,7 +2,7 @@ import { Box, Grid, Heading, Text } from "@chakra-ui/react";
 import NextImage from "next/image";
 import { ABOUT_CREDENTIALS, ABOUT_PARAGRAPHS, PANEL_BG } from "./content";
 
-/** Section 6: the portrait (fixed beside the text on desktop), the story, and the credentials. */
+/** Section 6: the story and credentials, with the portrait beside them on desktop and after them on mobile. */
 export const About = () => (
   <Box
     as="section"
@@ -36,6 +36,10 @@ export const About = () => (
         maxW={{
           base: "480px",
           lg: "none" 
+        }}
+        order={{
+          base: 2,
+          lg: 0
         }}
         pb={{
           base: "14px",
@@ -96,7 +100,13 @@ export const About = () => (
         </Box>
       </Box>
 
-      <Box pt={{ lg: 2 }}>
+      <Box
+        order={{
+          base: 1,
+          lg: 0
+        }}
+        pt={{ lg: 2 }}
+      >
         <Heading
           as="h2" color="text.primary" fontFamily="heading"
           fontSize={{
