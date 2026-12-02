@@ -5,16 +5,16 @@ export const PANEL_BG = "radial-gradient(ellipse 120% 100% at 85% 15%, rgba(15, 
 
 export const HOME_FACTS = [
   {
-    title: "[PENDING] projects",
-    detail: "Web and mobile, shipped since 2022"
+    title: "4 years",
+    detail: "Shipping web and mobile products since 2022"
   },
   {
     title: "5 hours to 5 minutes",
     detail: "A client's reporting, on a platform I designed"
   },
   {
-    title: "[PENDING] industries",
-    detail: "Across [PENDING] clients"
+    title: "10 industries",
+    detail: "Across 15 clients"
   }
 ];
 

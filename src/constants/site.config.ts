@@ -61,7 +61,7 @@ export const SITE_CONTACT_EMAIL = "hello@sterklabs.com.au";
 export const DEFAULT_SEO_CONFIG = {
   canonical: BASE_URL,
   description: "Product designer and lead front-end developer on the Gold Coast. I get to know your team's work, then design the software and build its front end.",
-  title: "Chris Sterkenburg | Product designer and lead front-end developer",
+  title: "Chris Sterkenburg | Product designer and front-end developer",
   ogImage: {
     url: `${BASE_URL}/static/images/og/home.png`,
     width: 1200,
