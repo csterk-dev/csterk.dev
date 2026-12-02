@@ -1,0 +1,111 @@
+---
+title: Pocket Support
+description: An NDIS coordination app and provider portal on iOS, Android and web. I was the product designer and built most of the front end with the USE Software team, from 2022 until it was retired in 2026.
+headline: One shared space for NDIS participants, families and providers
+standfirst: I was the product designer on Pocket Support and built most of its front end with the USE Software team.
+slug: pocket-support
+date: 2026-02-01
+image: "/static/images/og/pocket-support.png"
+tags:
+  - Product design
+  - NDIS
+  - iOS, Android and web
+---
+
+<ProjectImage alt="Pocket Support home screens: the participant's home in yellow beside the provider's home in burgundy" maxWidth="30rem" src="/static/images/projects/pocket-support/hero-participant-provider.png" />
+
+<Summary>
+Pocket Support was an NDIS coordination app and provider portal on iOS, Android and web. It ran from 2022, grew broad with little depth, and was retired in 2026. The rebuild keeps the tools people used.
+</Summary>
+
+<Facts
+  items={[
+    { label: "My role", value: "Product design, UX and most of the front-end build" },
+    { label: "The team owned", value: "Architecture, the back end and the database" },
+    { label: "Timeline", value: "2022 to 2026" },
+    { label: "Stack", value: "React Native for iOS and Android, a web portal, a REST API and Postgres" },
+    { label: "Status", value: "Retired in 2026. A leaner rebuild is the next step." }
+  ]}
+/>
+
+## The problem
+
+A participant, their family representative and each provider all needed the same three things: a way to talk, a place to share documents and a way to organise sessions.
+
+My personas ranged from a 17-year-old in year 12 to a psychologist with 15 years of practice. The interface had to be simple and modern enough for all of them, including a participant with an intellectual disability.
+
+I started by writing five personas, each with an age, education, interests, profession, relationship to the participant and the pain points they brought to the product. I used them to predict how each person would move through the app. Real users arrived at first release, when the owner gathered their feedback and passed it back to the team.
+
+## Four design decisions
+
+<Decisions>
+
+<Decision
+  alt="The participant's My Team screen, the email invite dialog and the invite sent confirmation"
+  image="/static/images/projects/pocket-support/invite-flow.png"
+  title="One record, three roles"
+>
+
+A participant nominates one representative, who invites providers onto the platform, or by email if they have not joined yet. A participant who manages their own care does the inviting themselves. Anyone on the team can upload documents, comment in the communication book and message the rest of the team.
+
+The product set out to improve how a care team coordinates around one participant, so everyone works from the same record and each role sees it through its own view.
+
+</Decision>
+
+<Decision
+  alt="The dark theme colour tokens: surfaces, text, borders and one colour per tool"
+  image="/static/images/projects/pocket-support/tokens-dark.png"
+  title="Colour that shows whose view this is"
+>
+
+Providers are burgundy and participants are yellow, and the screen's accent follows whose record you are looking at. A provider opening a participant sees yellow, and a participant opening a provider sees burgundy, so you always know who you are dealing with.
+
+Two things changed along the way. Providers started out purple and settled on burgundy. Representatives started with a colour of their own, and I later matched it to the participant they supervise, even though in the app a representative works more like a provider. Light and dark mode each needed their own version of the system, with a colour for every tool.
+
+</Decision>
+
+<Decision title="Switching off after shift">
+
+Providers set office hours. Outside them the app sends no push notifications, so every conversation stays on the platform and a support worker can step away at the end of a shift.
+
+</Decision>
+
+<Decision
+  alt="The provider portal's template editor: a section split into two columns, with a menu of response types including signature and date"
+  image="/static/images/projects/pocket-support/report-template-editor.png"
+  title="Reports that replaced questionnaires"
+>
+
+Questionnaires were a fixed question-and-answer form that could be completed once. The report editor let a provider build sections, split them into columns and use the same inputs plus signatures and dates. Templates could be reused and scheduled, and reports shared as PDFs or by email, which made them useful for compliance.
+
+</Decision>
+
+</Decisions>
+
+## Design beside the build
+
+The provider home as designed in Figma, and as it shipped. The shipped screen gained a link out to the compliance reporting tools in the provider portal.
+
+<ProjectImage alt="The provider home in Figma beside the shipped app" maxWidth="32rem" src="/static/images/projects/pocket-support/design-and-build.png" showAlt />
+
+## How it grew and ended
+
+Pocket Support began as an MVP built around the participant, who controlled the care record. For most of its life it was live. The owner rolled releases out to providers and participants and gathered their feedback and testing, and it came back to the team to tidy up and support.
+
+As more providers came on, the weight shifted to the organisations delivering services, and reporting and compliance tools joined the app. Small pockets of providers and participants used it, found through referrals and partnerships. The tool list grew broad with little depth, and several tools went unused or were replaced by newer ones.
+
+Changes across the NDIS sector called for a new focus. The product was retired in 2026 after a slow wind-down, and a rebuild around the tools people used is the next step.
+
+## Going further
+
+Where no maintenance or service agreement covered it, we cleaned up and improved older work whenever new work took us back into it, though none of it was in the scope. I added optimistic loading for real-time interactions, dark mode, and loading states with skeletons in place of plain spinners. We did it because the app served NDIS participants and we wanted it to be good.
+
+## What I took from it
+
+It is the first project I worked on where I felt the work made a real impact, and it is why I keep building accessible interfaces that help people reach better outcomes. A product that meets a real need can still grow broad and thin, and the rebuild keeps the tools people used.
+
+This write-up has no usage figures, because I no longer have them.
+
+<Disclaimer>
+Pocket Support has been retired and its marketing site is offline. Screens are design exports and an earlier live build, and every face is a stock image.
+</Disclaimer>

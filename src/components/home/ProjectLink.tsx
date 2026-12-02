@@ -1,7 +1,11 @@
+"use client";
+
 import { Box, type BoxProps } from "@chakra-ui/react";
 import NextLink from "next/link";
-import type { FC } from "react";
+import { useRouter } from "next/navigation";
+import type { FC, MouseEvent } from "react";
 import { FiArrowRight, FiExternalLink } from "react-icons/fi";
+import { fadeNavigate } from "../atoms/PageFade";
 
 type ProjectLinkProps = BoxProps & {
   /** Internal route or external URL. Without one the card renders as a plain block. */
@@ -12,14 +16,22 @@ const isExternal = (href: string) => href.startsWith("http");
 
 /** A whole project card as one link, or a plain block while there is nothing to link to. */
 export const ProjectLink: FC<ProjectLinkProps> = ({ href, children, ...props }) => {
+  const router = useRouter();
   if (!href) return <Box {...props}>{children}</Box>;
+
+  // A plain click on an in-app card fades to the page. Modified clicks keep the browser's own behaviour (new tab, new window).
+  const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (isExternal(href) || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    fadeNavigate(() => router.push(href));
+  };
 
   return (
     <Box
       className="proj group" color="inherit" display="block"
       asChild {...props}>
       <NextLink
-        href={href} {...(isExternal(href) ? {
+        href={href} onClick={onClick} {...(isExternal(href) ? {
           rel: "noopener noreferrer",
           target: "_blank" 
         } : {})}>

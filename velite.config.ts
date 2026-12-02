@@ -1,4 +1,5 @@
 import { defineConfig, s } from "velite";
+import { remarkHeadingIds } from "./velite/remark-heading-ids";
 import { remarkPostImages } from "./velite/remark-post-images";
 
 const ASSET_NAME = "[name]-[hash:8].[ext]";
@@ -13,7 +14,7 @@ const postImages = [
 
 const mdx = {
   copyLinkedFiles: false,
-  remarkPlugins: [postImages]
+  remarkPlugins: [postImages, remarkHeadingIds]
 };
 
 export default defineConfig({
@@ -32,6 +33,8 @@ export default defineConfig({
       schema: s.object({
         title: s.string(),
         description: s.string().optional(),
+        headline: s.string().optional(),
+        standfirst: s.string().optional(),
         image: s.string().optional(),
         slug: s.string(),
         date: s.isodate().optional(),

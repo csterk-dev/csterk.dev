@@ -1,8 +1,8 @@
 import { Box, Image, Link } from "@chakra-ui/react";
-import { IMAGE_BG_GRADIENT } from "../../theme/definitions/layers.gradients";
-import NextImage from "next/image";
 import NextLink from "next/link";
 import { FC, PropsWithChildren } from "react";
+import { Decision, Decisions, Disclaimer, Facts, Summary } from "../case-study/blocks";
+import { ProjectImage } from "./ProjectImage";
 
 const LinkWrapper: FC<PropsWithChildren & { href: string; }> = (props) => {
   const { href, children } = props;
@@ -27,34 +27,6 @@ const LinkWrapper: FC<PropsWithChildren & { href: string; }> = (props) => {
 };
 
 
-const ProjectImage: FC<{ src: string; alt?: string, showAlt?: boolean }> = (props) => {
-  const { src, alt = "", showAlt } = props;
-  return (
-    <Box
-      as="figure"
-      bg={IMAGE_BG_GRADIENT}
-      borderRadius="lg"
-      my={6}
-      p={4}
-      width="100%"
-    >
-      <NextImage
-        alt={alt}
-        height={800}
-        sizes="100vw"
-        src={src}
-        style={{
-          objectFit: "contain",
-          width: "100%",
-          height: "auto"
-        }}
-        width={1200}
-      />
-      {showAlt ? <Box as="figcaption" fontSize="sm" mt={4}>{alt}</Box> : null}
-    </Box>
-  );
-};
-
 const InlineIcon: FC<{ src: string; alt?: string }> = (props) => {
   const { src, alt = "" } = props;
   return (
@@ -73,6 +45,11 @@ const InlineIcon: FC<{ src: string; alt?: string }> = (props) => {
 export const MDXComponents: Record<string, FC<any>> = {
   a: LinkWrapper,
   ProjectImage,
+  Summary,
+  Facts,
+  Decisions,
+  Decision,
+  Disclaimer,
   InlineIcon,
   strong(props) {
     return (
@@ -146,6 +123,7 @@ export const MDXComponents: Record<string, FC<any>> = {
         lineHeight="moderate"
         mb={3}
         mt={10}
+        scrollMarginTop="96px"
         {...props}
       />
     );

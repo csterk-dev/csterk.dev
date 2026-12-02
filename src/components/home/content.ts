@@ -86,6 +86,12 @@ export type WorkItem = {
     src: string;
     alt: string;
   };
+  /** The product itself, for the "next case study" row at the foot of another study. Falls back to `image`. */
+  studyImage?: {
+    src: string;
+    alt: string;
+    fit?: "cover" | "contain";
+  };
   /** Internal case study route or external URL. Without one the card is not a link. */
   href?: string;
   linkLabel?: string;
@@ -97,11 +103,18 @@ export const WORK_FEATURED: WorkItem[] = [
     key: "pocket-support",
     title: "Pocket Support",
     tags: ["Product design", "NDIS", "iOS, Android and web"],
-    body: "An NDIS coordination app and provider portal. I designed it and built most of the front end with the USE team. The app ran from 2022 until it was retired in 2026.",
+    body: "An NDIS coordination app and provider portal. I was the product designer and built most of the front end with the USE team. The app ran from 2022 until it was retired in 2026.",
     image: {
       src: "/static/images/work/pocket.png",
       alt: "Pocket Support home page"
-    }
+    },
+    studyImage: {
+      src: "/static/images/projects/pocket-support/hero-participant-provider.png",
+      alt: "Pocket Support's participant and provider home screens",
+      fit: "contain"
+    },
+    href: "/projects/pocket-support",
+    linkLabel: "Read the story"
   },
   {
     key: "use-software",
