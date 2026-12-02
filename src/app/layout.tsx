@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import "../styles/site.css";
 import { Provider } from "../components/atoms/provider";
 import { SiteLayout } from "../components/molecules/SiteLayout";
 import { GA_STREAM_ID } from "../constants/api";
 import { BASE_URL, DEFAULT_SEO_CONFIG, SITE_NAME, SITE_NAME_TEMPLATE, SITE_OWNER } from "../constants/site.config";
+import { getSiteNavLinks } from "../content";
 import { Anta, OpenSans } from "../fonts";
 
 export const metadata: Metadata = {
@@ -73,7 +75,7 @@ const RootLayout = ({ children }: { children: ReactNode; }) => {
       <body>
         {GA_STREAM_ID ? <GoogleAnalytics gaId={GA_STREAM_ID} /> : null}
         <Provider>
-          <SiteLayout>
+          <SiteLayout navLinks={getSiteNavLinks()}>
             {children}
           </SiteLayout>
         </Provider>

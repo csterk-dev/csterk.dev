@@ -1,0 +1,17 @@
+/*
+ * Plain CSS for the parts Chakra style props handle poorly: page-wide motion.
+ * Section-specific CSS (laptops, traces, reveals) lives beside the home sections.
+ * A section reached from the header sets its own scrollMarginTop, so its heading lands 96px (88px on phones) down, under the fixed header.
+ */
+
+/* Nav jumps: smooth scroll where view transitions are missing (the fade itself is in scrollToSection). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}

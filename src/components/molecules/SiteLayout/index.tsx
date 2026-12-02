@@ -1,21 +1,22 @@
-import { HeaderNavbar } from "./HeaderNavbar";
-import { Box, BoxProps } from "@chakra-ui/react";
-import { FC } from "react";
+import { Box } from "@chakra-ui/react";
+import { FC, ReactNode } from "react";
 import { Footer } from "./Footer";
+import { HeaderNavbar } from "./HeaderNavbar";
 
-/** 
- * The site layout component ensures a consistent layout is rendered across different pages for the header/navbar & footer.
- */
-export const SiteLayout: FC<BoxProps> = ({ children, ...props }) => (
-  <Box position="relative" {...props}>
+type SiteLayoutProps = {
+  children: ReactNode;
+  navLinks: Pick<LinkItem, "key" | "label" | "href">[];
+};
 
-    <HeaderNavbar position="sticky" top={0} zIndex="sticky" />
+/** Keeps the header and footer consistent across pages. */
+export const SiteLayout: FC<SiteLayoutProps> = ({ children, navLinks }) => (
+  <Box position="relative">
+    <HeaderNavbar links={navLinks} />
 
     <Box as="main" id="content">
       {children}
     </Box>
 
     <Footer />
-
   </Box>
-)
+);
