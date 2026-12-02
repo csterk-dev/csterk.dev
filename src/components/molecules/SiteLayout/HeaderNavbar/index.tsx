@@ -1,161 +1,130 @@
 "use client";
 
-import { Button, Flex, Grid, HStack, IconButton, StackProps, VisuallyHidden } from "@chakra-ui/react";
-import { FiExternalLink } from "react-icons/fi";
-import { usePathname } from "next/navigation";
+import { Box, Button, Flex, HStack } from "@chakra-ui/react";
+import NextImage from "next/image";
 import NextLink from "next/link";
-import { FC, useEffect, useMemo, useRef, useState } from "react";
-import { SITE_HEADER_CTA_ITEMS, SITE_HOME_URL, SITE_NAME } from "@constants";
-import { useIntersectionObserver } from "@utils";
-import { NavLinksGroup } from "./NavLinksGroup";
+import { usePathname } from "next/navigation";
+import { FC, useEffect, useState } from "react";
+import { STERK_LABS_URLS } from "../../../../constants/site.config";
+import { useSectionJump } from "../../../../utils/hooks/section-jump";
+import { FiExternalLink } from "react-icons/fi";
 import { MobileLinksMenu } from "./MobileLinksMenu";
 
 export const HEADER_MIN_HEIGHT = 64;
-const SCROLL_THRESHOLD = 100;
 
-export const HeaderNavbar: FC<StackProps> = (props) => {
+type HeaderNavbarProps = {
+  links: Pick<LinkItem, "key" | "label" | "href">[];
+};
+
+/**
+ * On the home page the header stays hidden until the hero has scrolled under it.
+ * On every other page it is always shown.
+ */
+export const HeaderNavbar: FC<HeaderNavbarProps> = ({ links }) => {
   const pathname = usePathname();
-  const heroHasBeenVisibleRef = useRef(false);
-  const [scrollY, setScrollY] = useState(0);
-  const [hasHeroElement, setHasHeroElement] = useState(false);
-
-  const { isVisible: isHeroVisible } = useIntersectionObserver({
-    effectDependencies: [pathname],
-    rootMargin: `-${HEADER_MIN_HEIGHT}px 0px 0px 0px`,
-    targetSelector: "#hero",
-    threshold: 0,
-    triggerOnce: false
-  });
+  const isHome = pathname === "/";
+  const handleSectionJump = useSectionJump();
+  const [isPastHero, setIsPastHero] = useState(false);
 
   useEffect(() => {
-    heroHasBeenVisibleRef.current = false;
-    const heroElement = document.querySelector("#hero");
-    setHasHeroElement(!!heroElement);
-  }, [pathname]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isHeroVisible) {
-      heroHasBeenVisibleRef.current = true;
+    if (!isHome) return;
+    const hero = document.getElementById("hero");
+    if (!hero) {
+      setIsPastHero(true);
+      return;
     }
-  }, [isHeroVisible]);
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsPastHero(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { rootMargin: `-${HEADER_MIN_HEIGHT}px 0px 0px 0px` }
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [isHome]);
 
-  const isPastHero = useMemo(() => heroHasBeenVisibleRef.current && !isHeroVisible, [isHeroVisible])
-  const shouldBlur = useMemo(() => hasHeroElement ? isPastHero : scrollY > SCROLL_THRESHOLD, [hasHeroElement, isPastHero, scrollY])
+  const isHidden = isHome && !isPastHero;
 
   return (
     <Flex
       align="center"
       as="header"
+      backdropFilter="blur(12px)"
+      bg="surface.canvas/40"
       borderBottomWidth="1px"
+      borderColor="surface.border"
       css={{
-        backdropFilter: "blur(0px)",
-        WebkitBackdropFilter: "blur(0px)",
-        bg: "transparent",
-        borderColor: "transparent",
-        "&[data-past-hero]": {
-          backdropFilter: "blur(12px)",
-          WebkitBackdropFilter: "blur(12px)",
-          bg: "surface.canvas/40",
-          borderColor: "surface.border"
-        }
+        transition: "opacity .25s ease, transform .25s ease, visibility .25s",
+        "&[data-hidden]": {
+          opacity: 0,
+          transform: "translateY(-100%)",
+          visibility: "hidden"
+        },
+        "@media (prefers-reduced-motion: reduce)": { transition: "none" }
       }}
-      data-past-hero={shouldBlur || undefined}
-      justify="center"
-      minH={`${HEADER_MIN_HEIGHT}px`}
+      data-hidden={isHidden || undefined}
+      h={`${HEADER_MIN_HEIGHT}px`}
+      justify="space-between"
+      left={0}
+      position={isHome ? "fixed" : "sticky"}
       px={{
-        base: 4,
-        md: 20
+        base: "4",
+        md: "20"
       }}
-      py={3}
-      transitionDuration="fast"
-      transitionProperty="background-color, border-color, backdrop-filter"
-      transitionTimingFunction="ease"
-      w="100%"
-      {...props}
+      right={0}
+      top={0}
+      zIndex="sticky"
     >
-      <Grid 
-        as="nav" 
-        flex={1}
-        gridTemplateColumns="1fr 1fr"
-        maxW="8xl"
+      <NextLink
+        aria-label="csterk.dev home"
+        href="/"
+        style={{
+          display: "flex",
+          alignItems: "center"
+        }}
+        onClick={(event) => handleSectionJump(event, "/")}
       >
-        <Button
-          fontFamily="heading"
-          fontSize="2xl"
-          mr="auto"
-          variant="tertiary"
+        <Box
+          h={{
+            base: "22px",
+            md: "26px"
+          }}
           asChild
         >
-          <NextLink href={SITE_HOME_URL}>
-            {SITE_NAME}
+          <NextImage
+            alt="csterk.dev"
+            height={197}
+            src="/static/images/csterk-dev-logo-white.png"
+            style={{ width: "auto" }}
+            width={1387}
+            priority
+          />
+        </Box>
+      </NextLink>
+
+      <HStack
+        aria-label="Main" as="nav" gap="8"
+        hideBelow="md">
+        {links.map((link) => (
+          <Box
+            key={link.key}
+            _hover={{ color: "accent.secondary" }}
+            color="text.secondary"
+            transition="color .15s"
+            asChild
+          >
+            <NextLink href={link.href} onClick={(event) => handleSectionJump(event, link.href)}>
+              {link.label}
+            </NextLink>
+          </Box>
+        ))}
+        <Button variant="primary" asChild>
+          <NextLink href={STERK_LABS_URLS} rel="noopener noreferrer" target="_blank">
+            Sterk Labs
+            <FiExternalLink size={14} aria-hidden />
           </NextLink>
         </Button>
+      </HStack>
 
-        <HStack
-          borderRadius="lg"
-          justify="end"
-          ml="auto"
-          pl={4}
-        >
-          <NavLinksGroup hideBelow="md" showHomeLink={false} />
-
-          {SITE_HEADER_CTA_ITEMS.map(item => {
-            if (typeof item.icon !== "undefined") {
-              const ItemIcon = item.icon;
-              return (
-                <IconButton
-                  key={item.key}
-                  hideBelow="lg"
-                  variant="tertiary"
-                  asChild
-                >
-                  <NextLink href={item.href} rel="noopener noreferrer" target="_blank">
-                    <VisuallyHidden>{item.label}</VisuallyHidden>
-                    <ItemIcon />
-                  </NextLink>
-                </IconButton>
-              )
-            }
-            // Primary action button (Sterk Labs: external)
-            return (
-              <Button key={item.key} variant="primary" asChild>
-                <NextLink
-                  href={item.href}
-                  rel={item.key === "sterklabs" ? "noopener noreferrer" : undefined}
-                  target={item.key === "sterklabs" ? "_blank" : undefined}
-                >
-                  <HStack
-                    alignItems="center"
-                    as="span"
-                    display="inline-flex"
-                    gap={1.5}
-                  >
-                    {item.label}
-                    {item.key === "sterklabs" ? (
-                      <FiExternalLink size={14} aria-hidden />
-                    ) : null}
-                  </HStack>
-                </NextLink>
-              </Button>
-            )
-          })}
-
-          <MobileLinksMenu hideFrom="md" />
-        </HStack>
-      </Grid>
+      <MobileLinksMenu hideFrom="md" links={links} />
     </Flex>
-  )
-}
+  );
+};

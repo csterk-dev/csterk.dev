@@ -1,4 +1,4 @@
-import { FaGithub, FaHouse, FaLinkedinIn } from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 
 /*
  * Site Config Constants
@@ -30,16 +30,34 @@ export const SOCIALS_GITHUB_URL = "https://github.com/csterk-dev";
 export const STERK_LABS_URLS = "https://sterklabs.com.au";
 
 /**
- * Nav Link items: 
+ * Header nav links, one per home section. They are hash links so they work from any page.
+ * The Writing link is added in `src/content` only when a post is published.
  */
-export const SITE_NAV_ITEMS: LinkItem[] = [
+export const SITE_NAV_LINKS: LinkItem[] = [
   {
-    key: "home",
-    icon: FaHouse,
-    label: "Home",
-    href: SITE_HOME_URL
+    key: "work",
+    label: "Work",
+    href: "/#work"
+  },
+  {
+    key: "about",
+    label: "About",
+    href: "/#about"
+  },
+  {
+    key: "contact",
+    label: "Contact",
+    href: "/#contact"
   }
 ];
+
+export const SITE_WRITING_NAV_LINK: LinkItem = {
+  key: "writing",
+  label: "Writing",
+  href: "/#writing"
+};
+
+export const SITE_CONTACT_EMAIL = "hello@sterklabs.com.au";
 
 
 /**
@@ -57,20 +75,6 @@ export const SITE_SOCIAL_ITEMS: LinkItem[] = [
     label: "GitHub",
     href: SOCIALS_GITHUB_URL,
     icon: FaGithub
-  }
-];
-
-
-
-/**
- * Site header call to action items: 
- */
-export const SITE_HEADER_CTA_ITEMS = [
-  ...SITE_SOCIAL_ITEMS,
-  {
-    key: "sterklabs",
-    label: "Sterk Labs",
-    href: STERK_LABS_URLS
   }
 ];
 
