@@ -6,7 +6,7 @@ import { HOME_HELP_AREAS } from "./content";
 import { HelpGrid } from "./HelpGrid";
 import { SectionLink } from "./SectionLink";
 
-/** Section 3: five areas of work as cards. The front-end card is the one the entrance waits for, since the bottom row enters first. */
+/** Section 3: five areas of work as cards. The front-end card, in the bottom row, is the one the entrance waits for, so every card is on screen when the top row starts. */
 export const WhereIHelp = () => (
   <Box
     as="section"
