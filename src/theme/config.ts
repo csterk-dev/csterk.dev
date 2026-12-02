@@ -18,7 +18,7 @@ import { buttonRecipe, cardSlotRecipe, dividerRecipe, fieldSlotRecipe, sectionSl
  * 
  * To streamline this process, use the following npm script:
  * @example 
- * `yarn theme`
+ * `pnpm theme`
  */
 const system = createSystem(defaultConfig, {
   globalCss: {

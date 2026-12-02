@@ -8,7 +8,7 @@ Personal portfolio website showcasing my work as a Front-End Developer and Produ
 
 - **Framework**: [Next.js 15](https://nextjs.org/) with TypeScript
 - **UI Library**: [Chakra UI v3](https://chakra-ui.com/)
-- **Content**: [Contentlayer](https://contentlayer.dev/) for MDX-based projects
+- **Content**: [Velite](https://velite.js.org/) for MDX-based projects
 - **Deployment**: [Vercel](https://vercel.com/)
 
 ## 🛠️ Development
@@ -28,24 +28,24 @@ cd csterk.dev
 
 2. Install dependencies:
 ```bash
-yarn install
+pnpm install
 ```
 
 3. Run the development server:
 ```bash
-yarn dev
+pnpm dev
 ```
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Available Scripts
 
-- `yarn dev` - Start development server
-- `yarn build` - Build for production
-- `yarn start` - Start production server
-- `yarn lint` - Run ESLint with auto-fix
-- `yarn theme` - Generate Chakra UI theme typings
-- `yarn theme:watch` - Watch mode for theme typings
+- `pnpm dev` - Start development server
+- `pnpm build` - Build for production
+- `pnpm start` - Start production server
+- `pnpm lint` - Run ESLint with auto-fix
+- `pnpm theme` - Generate Chakra UI theme typings
+- `pnpm theme:watch` - Watch mode for theme typings
 
 ## 🎨 Design System
 

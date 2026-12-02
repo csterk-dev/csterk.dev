@@ -4,7 +4,7 @@ import NextLink from "next/link";
 import { SITE_NAV_ITEMS, SITE_SOCIAL_ITEMS, STERK_LABS_URLS } from "@constants";
 import { FooterLinksGroup } from "./LinksGroup";
 import { Container } from "@atoms";
-import { allProjects } from "@contentlayer/generated";
+import { projects as allProjects } from "@velite";
 
 
 export const Footer: FC<StackProps> = (props) => {
