@@ -113,6 +113,6 @@ As usual, you're welcome to use this code as inspiration for your own projects -
 ## 👤 Author
 
 **Chris Sterkenburg**
-- Website: [csterk.dev](https://csterk.dev)
+- Website: [csterk.dev](https://www.csterk.dev)
 - LinkedIn: [chris-sterkenburg](https://www.linkedin.com/in/chris-sterkenburg)
 - GitHub: [@csterk-dev](https://github.com/csterk-dev)

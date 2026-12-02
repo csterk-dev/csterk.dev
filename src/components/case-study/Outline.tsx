@@ -31,7 +31,7 @@ export const Outline = ({ items }: { items: OutlineItem[]; }) => {
       pt={8}
       style={{ top: "96px" }}
     >
-      <Eyebrow mb={3}>On this page</Eyebrow>
+      <Eyebrow fontWeight="bold" mb={3}>On this page</Eyebrow>
       <Box
         as="ul"
         borderInlineStartColor="surface.border"

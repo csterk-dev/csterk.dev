@@ -17,7 +17,7 @@ export const Summary: FC<{ children: ReactNode; }> = ({ children }) => (
     }}
     py={5}
   >
-    <Eyebrow color="accent.primary">The short version</Eyebrow>
+    <Eyebrow color="accent.primary" fontWeight="bold">The short version</Eyebrow>
     <Box
       color="text.primary"
       fontSize={{
@@ -51,7 +51,7 @@ export const Facts: FC<{ items: Fact[]; }> = ({ items }) => (
   >
     {items.map(({ label, value }) => (
       <Box key={label}>
-        <Eyebrow as="dt" color="text.secondary">{label}</Eyebrow>
+        <Eyebrow as="dt" color="text.secondary" fontWeight="bold">{label}</Eyebrow>
         <Box
           as="dd" color="text.primary" fontSize="15px"
           lineHeight={1.5} mt={1}>
