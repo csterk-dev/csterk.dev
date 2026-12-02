@@ -86,7 +86,7 @@ export const LightMode = forwardRef<HTMLSpanElement, SpanProps>(
         {...props}
       />
     )
-  },
+  }
 )
 
 export const DarkMode = forwardRef<HTMLSpanElement, SpanProps>(
@@ -102,5 +102,5 @@ export const DarkMode = forwardRef<HTMLSpanElement, SpanProps>(
         {...props}
       />
     )
-  },
+  }
 )

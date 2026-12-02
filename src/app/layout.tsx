@@ -65,7 +65,9 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   // brand.900. The theme cannot be imported into a server component.
-  themeColor: "#043C3B"
+  themeColor: "#043C3B",
+  // The site is dark only. Declared up front so a light browser setting cannot flash native light UI or trigger auto-dark.
+  colorScheme: "dark"
 };
 
 const RootLayout = ({ children }: { children: ReactNode; }) => {
