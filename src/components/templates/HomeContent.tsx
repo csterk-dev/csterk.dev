@@ -1,7 +1,7 @@
 "use client";
 
-import { Container, Hero, InterestCard, ProfilePictureOutlineCard, ProjectCarousel, Section } from "@atoms";
-import { CoreCapabilitiesGrid, ExperienceEducationTimelines } from "@molecules";
+import { Container, InterestCard, ProfilePictureOutlineCard, ProjectCarousel, Section } from "@atoms";
+import { ExperienceEducationTimelines } from "@molecules";
 import { Box, Flex, Link, Text, VStack } from "@chakra-ui/react";
 import { HOME_FEATURED_PROJECTS, HOME_TOOLKIT_TECH_STACK, STERK_LABS_URLS } from "@constants";
 import { ToolkitTechGrid } from "@organisms";
@@ -17,9 +17,6 @@ const methodologyGroup = HOME_TOOLKIT_TECH_STACK.find(group => group.key === "me
 export const HomeContent = () => {
   return (
     <Container>
-      {/* 1. Hero */}
-      <Hero ctaScrollToId="about" />
-
       {/* 2. About Me */}
       <Section
         bodyContent={
@@ -70,15 +67,6 @@ export const HomeContent = () => {
         description="Explore my work with the following projects below:"
         id="work"
         title="Featured Work"
-      />
-
-      {/* 4. Core Capabilities */}
-      <Section
-        bodyContent={<CoreCapabilitiesGrid mt={10} />}
-        contentAlign="left"
-        description="From prototyping to deployment—here's how I approach each project and what I bring to the table."
-        id="capabilities"
-        title="Core Capabilities"
       />
 
       {/* 5. The Toolkit (Capabilities & Technical Skills) */}

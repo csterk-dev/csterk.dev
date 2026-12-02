@@ -1,0 +1,142 @@
+/*
+ * Home page motion and effects that style props cannot express.
+ * Entrance states only apply once HomeMotion has set data-motion on <html>, so the page is complete without JavaScript.
+ * They also only apply at 1024px and above with motion allowed; narrower screens and reduced motion get the finished state.
+ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hero: lines draw in, then the text rises. */
+.hero-trace {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: hero-draw 2s linear forwards;
+}
+
+.hero-trace-phone {
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+}
+
+.hero-rise {
+  opacity: 0;
+  animation: hero-rise 0.5s ease-out forwards;
+}
+
+@keyframes hero-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-trace {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .hero-rise {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Where I help: a teal glow tracks the pointer around the card borders. */
+.help {
+  position: relative;
+  border-radius: 12px;
+}
+
+.help::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(1400px circle at var(--gx, 50%) var(--gy, 50%), rgba(46, 211, 196, 0.65) 0%, transparent 45%);
+  opacity: 0.35;
+  transition: opacity 1s ease-out;
+}
+
+.helps[data-on] .help::before {
+  opacity: 0.9;
+}
+
+.help-lab {
+  transition: color 0.2s;
+}
+
+.help-link {
+  transition: color 0.2s;
+}
+
+.help:hover .help-lab,
+.help:hover .help-link {
+  color: var(--chakra-colors-accent-primary);
+}
+
+.help .help-link:hover {
+  color: var(--chakra-colors-accent-hover);
+}
+
+/* Entrances */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html[data-motion] .helps .help {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.5s ease-out var(--d), transform 0.5s ease-out var(--d);
+  }
+
+  html[data-motion] .helps[data-in] .help {
+    opacity: 1;
+    transform: none;
+  }
+
+  html[data-motion] .steps .trace-l {
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    transition: stroke-dashoffset 1.3s linear;
+  }
+
+  html[data-motion] .steps[data-in] .trace-l {
+    stroke-dashoffset: 0;
+  }
+
+  html[data-motion] .steps .node,
+  html[data-motion] .steps .step {
+    opacity: 0;
+    transition: opacity 0.4s ease-out var(--d), transform 0.4s ease-out var(--d);
+  }
+
+  html[data-motion] .steps .step {
+    transform: translateY(8px);
+  }
+
+  html[data-motion] .steps[data-in] .node,
+  html[data-motion] .steps[data-in] .step {
+    opacity: 1;
+    transform: none;
+  }
+}

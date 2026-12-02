@@ -1,4 +1,3 @@
-export * from "./CoreCapabilitiesGrid";
 export * from "./ExperienceEducationTimelines";
 export * from "./FloatingLabelInput";
 export * from "./ProjectHero";
