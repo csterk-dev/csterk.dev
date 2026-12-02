@@ -13,7 +13,7 @@ export const NextStudyCard: FC<{ study: NextStudy; }> = ({ study }) => {
 
   return (
     <Box aria-label="Next case study" as="aside" mt={10}>
-      <Eyebrow mb={4}>Next case study</Eyebrow>
+      <Eyebrow fontWeight="bold" mb={4}>Next case study</Eyebrow>
       <ProjectLink
         _hover={{ borderColor: "accent.subtle" }}
         alignItems="center"
