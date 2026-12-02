@@ -46,14 +46,33 @@ const PHONE_VIEWBOX = {
   width: 390,
   height: 844 
 };
-const DELAY_STEP_DESKTOP = 0.12;
-const DELAY_STEP_PHONE = 0.15;
+/** Degrees clockwise from 12 o'clock where the sweep begins: just left of the top, so the top-left traces lead. */
+const SWEEP_START = 290;
+/** Seconds between the first trace starting and the last, before the irregularity below. */
+const SWEEP_SPAN = 2.3;
+/** Total seconds of irregularity: each trace starts up to half of this earlier or later than its place in the sweep. */
+const FEATHER = 0.5;
 
-const TraceDrawing = ({ id, traces, viewBox, delayStep, className }: {
+/** A trace's place in the clockwise sweep, 0 to 1, from where the middle of its path sits around the centre of the drawing. */
+const sweepPosition = (path: string, viewBox: { width: number; height: number; }) => {
+  const numbers = (path.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+  const points = numbers.reduce<[number, number][]>((pairs, value, i) => (i % 2 === 0 ? [...pairs, [value, numbers[i + 1]]] : pairs), []);
+  const x = points.reduce((sum, [px]) => sum + px, 0) / points.length - viewBox.width / 2;
+  const y = points.reduce((sum, [, py]) => sum + py, 0) / points.length - viewBox.height / 2;
+  const degrees = (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360;
+  return ((degrees - SWEEP_START + 360) % 360) / 360;
+};
+
+/** Delay in seconds. Deterministic, so the server and the browser agree. */
+const traceDelay = (path: string, index: number, viewBox: { width: number; height: number; }) => {
+  const irregularity = (((index * 7 + 3) % 11) / 10 - 0.5) * FEATHER;
+  return Math.max(0, sweepPosition(path, viewBox) * SWEEP_SPAN + irregularity);
+};
+
+const TraceDrawing = ({ id, traces, viewBox, className }: {
   id: string;
   traces: Trace[];
   viewBox: { width: number; height: number; };
-  delayStep: number;
   className: string;
 }) => (
   <svg
@@ -77,7 +96,7 @@ const TraceDrawing = ({ id, traces, viewBox, delayStep, className }: {
       </linearGradient>
     </defs>
     {traces.map(([d, glow, opacity, width], index) => {
-      const style = { animationDelay: `${(index * delayStep).toFixed(2)}s` };
+      const style = { animationDelay: `${traceDelay(d, index, viewBox).toFixed(2)}s` };
       return (
         <g key={d}>
           {glow > 0 && (
@@ -103,14 +122,14 @@ export const HeroTraces = () => (
       aria-hidden="true" hideBelow="md" inset={0}
       position="absolute">
       <TraceDrawing
-        className="hero-trace" delayStep={DELAY_STEP_DESKTOP} id="heroTealDesktop"
+        className="hero-trace" id="heroTealDesktop"
         traces={DESKTOP_TRACES} viewBox={DESKTOP_VIEWBOX} />
     </Box>
     <Box
       aria-hidden="true" hideFrom="md" inset={0}
       position="absolute">
       <TraceDrawing
-        className="hero-trace hero-trace-phone" delayStep={DELAY_STEP_PHONE} id="heroTealPhone"
+        className="hero-trace hero-trace-phone" id="heroTealPhone"
         traces={PHONE_TRACES} viewBox={PHONE_VIEWBOX} />
     </Box>
   </>
