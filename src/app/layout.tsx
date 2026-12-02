@@ -20,26 +20,26 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   icons: {
     icon: [
-      { url: "/static/favicons/favicon.ico" },
+      { url: "/static/favicons/v3/favicon.ico" },
       {
-        url: "/static/favicons/favicon-16x16.png",
+        url: "/static/favicons/v3/favicon-16x16.png",
         sizes: "16x16",
         type: "image/png"
       },
       {
-        url: "/static/favicons/favicon-32x32.png",
+        url: "/static/favicons/v3/favicon-32x32.png",
         sizes: "32x32",
         type: "image/png"
       }
     ],
     apple: [
       {
-        url: "/static/favicons/apple-touch-icon.png",
+        url: "/static/favicons/v3/apple-touch-icon.png",
         sizes: "180x180"
       }
     ]
   },
-  manifest: "/static/favicons/site.webmanifest",
+  manifest: "/static/favicons/v3/site.webmanifest",
   openGraph: {
     type: "website",
     locale: "en_AU",
