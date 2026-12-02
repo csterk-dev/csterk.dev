@@ -3,7 +3,7 @@
 import { Button, chakra, Flex, FlexProps, Menu } from "@chakra-ui/react";
 import { HOME_FEATURED_PROJECTS, SITE_NAV_ITEMS } from "@constants";
 import NextLink from "next/link";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
 import { FC } from "react";
 import { isNavItemActive } from "@utils";
 
@@ -24,7 +24,7 @@ export const NavLinksGroup: FC<LinksGroupProps> = ({
   handleLinkOnClick,
   ...props
 }) => {
-  const router = useRouter();
+  const pathname = usePathname();
   const navItems = showHomeLink ? SITE_NAV_ITEMS : SITE_NAV_ITEMS.filter((item) => item.key !== "home");
 
   return (
@@ -39,7 +39,7 @@ export const NavLinksGroup: FC<LinksGroupProps> = ({
         {navItems.map((item) => (
           <chakra.li key={item.key} w={displayProjectsAs === "list" ? "100%" : undefined}>
             <Button
-              aria-current={isNavItemActive(router.asPath, item.href) ? "page" : undefined}
+              aria-current={isNavItemActive(pathname, item.href) ? "page" : undefined}
               size={{
                 base: "lg",
                 md: "md"
@@ -66,7 +66,7 @@ export const NavLinksGroup: FC<LinksGroupProps> = ({
               <Menu.Trigger asChild>
                 <Button
                   aria-current={
-                    NAV_PROJECTS.some((p) => isNavItemActive(router.asPath, p.href)) ? "page" : undefined
+                    NAV_PROJECTS.some((p) => isNavItemActive(pathname, p.href)) ? "page" : undefined
                   }
                   size={{
                     base: "lg",
@@ -80,7 +80,7 @@ export const NavLinksGroup: FC<LinksGroupProps> = ({
               <Menu.Positioner>
                 <Menu.Content>
                   {NAV_PROJECTS.map((project) => {
-                    const isActive = isNavItemActive(router.asPath, project.href);
+                    const isActive = isNavItemActive(pathname, project.href);
                     return (
                       <Menu.Item
                         key={project.href}
@@ -109,7 +109,7 @@ export const NavLinksGroup: FC<LinksGroupProps> = ({
             {NAV_PROJECTS.map((project) => (
               <chakra.li key={project.href} w="100%">
                 <Button
-                  aria-current={isNavItemActive(router.asPath, project.href) ? "page" : undefined}
+                  aria-current={isNavItemActive(pathname, project.href) ? "page" : undefined}
                   size="lg"
                   variant="tertiary"
                   w="100%"

@@ -77,9 +77,9 @@ Theme configuration can be found in `/src/theme/`. Path aliases such as `@atoms`
 │   │   ├── atoms/       # Basic UI components
 │   │   ├── molecules/   # Composite components
 │   │   ├── organisms/   # Complex components
-│   │   └── templates/   # Page templates
+│   │   └── templates/   # Page-level content
 │   ├── constants/       # Site configuration
-│   ├── pages/           # Next.js pages
+│   ├── app/             # Next.js App Router: routes, metadata, sitemap, robots
 │   ├── theme/          # Chakra UI theme config
 │   ├── types/          # TypeScript type definitions
 │   └── utils/          # Utility functions and hooks
