@@ -1,6 +1,6 @@
 import { Avatar, Box, Heading, HStack, Text } from "@chakra-ui/react";
 import type { FC } from "react";
-import { Tag } from "../home/Tag";
+import { Tag } from "../ui/Tag";
 import { BackToWork } from "./BackToWork";
 
 const AVATAR_SRC = "/static/images/chris-avatar.png";

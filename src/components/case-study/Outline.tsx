@@ -3,6 +3,7 @@
 import { Box } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 import type { OutlineItem } from "../../utils/slug";
+import { Eyebrow } from "../ui/Eyebrow";
 
 /** Fixed header height plus a little air: a heading counts as current once it passes this line. */
 const ACTIVE_LINE = 120;
@@ -30,16 +31,7 @@ export const Outline = ({ items }: { items: OutlineItem[]; }) => {
       pt={8}
       style={{ top: "96px" }}
     >
-      <Box
-        color="text.muted"
-        fontSize="12px"
-        fontWeight="semibold"
-        letterSpacing="0.08em"
-        mb={3}
-        textTransform="uppercase"
-      >
-        On this page
-      </Box>
+      <Eyebrow mb={3}>On this page</Eyebrow>
       <Box
         as="ul"
         borderInlineStartColor="surface.border"

@@ -1,6 +1,7 @@
 import { Box, Heading, Text } from "@chakra-ui/react";
 import type { CSSProperties } from "react";
 import { FiArrowRight } from "react-icons/fi";
+import { Eyebrow } from "../ui/Eyebrow";
 import { HOME_HELP_AREAS } from "./content";
 import { HelpGrid } from "./HelpGrid";
 import { SectionLink } from "./SectionLink";
@@ -109,14 +110,7 @@ export const WhereIHelp = () => (
             }}
             zIndex={1}
           >
-            <Text
-              className="help-lab" color="text.muted" fontSize={{
-                base: "12px",
-                lg: "13px" 
-              }}
-              fontWeight="semibold" letterSpacing="0.08em" textTransform="uppercase">
-              {area.label}
-            </Text>
+            <Eyebrow className="help-lab">{area.label}</Eyebrow>
             <Heading
               as="h3" color="text.primary" fontFamily="heading"
               fontSize={{

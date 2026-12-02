@@ -3,7 +3,7 @@ import dayjs from "dayjs";
 import NextLink from "next/link";
 import type { FC } from "react";
 import { FiArrowRight } from "react-icons/fi";
-import { Tag } from "./Tag";
+import { Tag } from "../ui/Tag";
 
 export type PostSummary = {
   slug: string;

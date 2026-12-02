@@ -13,20 +13,8 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "paths": {
-      "@atoms": [
-        "./src/components/atoms"
-      ],
       "@constants": [
         "./src/constants"
-      ],
-      "@molecules": [
-        "./src/components/molecules"
-      ],
-      "@organisms": [
-        "./src/components/organisms"
-      ],
-      "@templates": [
-        "./src/components/templates"
       ],
       "@theme": [
         "./src/theme"

@@ -9,7 +9,7 @@ import { Statement } from "../components/home/Statement";
 import { WhereIHelp } from "../components/home/WhereIHelp";
 import { Work } from "../components/home/Work";
 import { Writing } from "../components/home/Writing";
-import { JsonLd } from "../components/atoms/JsonLd";
+import { JsonLd } from "../components/ui/JsonLd";
 import { DEFAULT_SEO_CONFIG, PERSON_STRUCTURED_DATA, WEBSITE_STRUCTURED_DATA } from "../constants/site.config";
 import { hasPublishedWriting, publishedWriting } from "../content";
 

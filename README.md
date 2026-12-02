@@ -52,6 +52,13 @@ pnpm dev
 
 Velite compiles everything in `content/` when you run `pnpm dev` or `pnpm build`, and keeps watching in dev. It writes typed data to `.velite/` and copies images that sit beside a post to `public/static/content/`. Both are generated and git-ignored. Frontmatter is validated against the schema in `velite.config.ts`, so a missing or mistyped field fails the build.
 
+### Adding a case study
+
+1. Create `content/projects/<slug>.mdx`. The required frontmatter is checked at build time: `title`, `headline`, `standfirst` (25 words or fewer), `summary` (40 words or fewer), `heroImage` (`src`, `alt`, optional `maxWidth`), `facts` (3 to 6 label and value pairs), `slug`, `image` (the share card) and `tags`. The page template renders the hero, summary and facts from these fields.
+2. Write the body in MDX: `##` sections, and `<Decisions>` wrapping `<Decision title image alt>` cards, with an optional `<Disclaimer>` at the end. The `##` headings feed the "On this page" outline at 1280px and wider.
+3. Put images in `public/static/images/projects/<slug>/` and a 1200 by 630 share card in `public/static/images/og/<slug>.png`. Use a new filename when replacing a card, because crawlers and `next/image` cache by URL.
+4. Add the study to the Work lists in `src/components/home/content.ts` with its `href`. That list also sets the order of the "Next case study" card, which loops back to the first study.
+
 ## 🎨 Design System
 
 This project features a custom design system built with Chakra UI v3, including:
@@ -62,7 +69,7 @@ This project features a custom design system built with Chakra UI v3, including:
 - Custom component recipes for `Button`, `Card`, `Section`, and more
 - Responsive design with mobile-first approach
 
-Theme configuration can be found in `/src/theme/`. Path aliases such as `@atoms` and `@theme` are defined in `tsconfig.json`, relative to the repo root.
+Theme configuration can be found in `/src/theme/`. The path aliases `@constants`, `@theme`, `@utils`, `@fonts` and `@velite` are defined in `tsconfig.json`, relative to the repo root. [DESIGN.md](DESIGN.md) documents the tokens and how to use them.
 
 ## 📝 Project Structure
 
@@ -73,24 +80,29 @@ Theme configuration can be found in `/src/theme/`. Path aliases such as `@atoms`
 ├── public/
 │   └── static/          # Static assets (images, logos, vectors)
 ├── src/
-│   ├── components/      # React components
-│   │   ├── atoms/       # Basic UI components
-│   │   ├── molecules/   # Composite components
-│   │   ├── organisms/   # Complex components
-│   │   └── templates/   # Page-level content
-│   ├── constants/       # Site configuration
 │   ├── app/             # Next.js App Router: routes, metadata, sitemap, robots
-│   ├── theme/          # Chakra UI theme config
-│   ├── types/          # TypeScript type definitions
-│   └── utils/          # Utility functions and hooks
+│   ├── components/      # React components, grouped by what they are for
+│   │   ├── ui/          # Shared primitives: Container, Tag, Eyebrow, ProjectLink, provider
+│   │   ├── mdx/         # The MDX component map and ProjectImage
+│   │   ├── layout/      # Site header and footer
+│   │   ├── article/     # Writing post view and hero
+│   │   ├── case-study/  # Case-study hero, blocks, outline, contact banner, next study
+│   │   └── home/        # Home page sections and their copy (content.ts)
+│   ├── constants/       # Site configuration
+│   ├── content/         # Typed access to the compiled Velite content
+│   ├── fonts/           # Font loading
+│   ├── styles/          # Plain CSS for page-wide motion
+│   ├── theme/           # Chakra UI theme config
+│   ├── types/           # TypeScript type definitions
+│   └── utils/           # Utility functions and hooks
 ```
 
 ## 🧰 Key Features
 
 - Responsive design optimized for all devices
 - Dark theme
-- MDX-based project showcase
-- Custom animations and transitions
+- MDX case studies with a validated template, an in-page outline and a next-study card
+- Custom animations and view-transition fades between pages
 - SEO optimized with structured data
 - Accessible UI components
 

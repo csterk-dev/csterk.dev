@@ -2,7 +2,8 @@ import { Box } from "@chakra-ui/react";
 import NextImage from "next/image";
 import type { FC } from "react";
 import { FiArrowRight } from "react-icons/fi";
-import { ProjectLink } from "../home/ProjectLink";
+import { Eyebrow } from "../ui/Eyebrow";
+import { ProjectLink } from "../ui/ProjectLink";
 import type { NextStudy } from "./next-study";
 
 /** The next case study as a row like the writing list's: the product's screenshot where the date sits, then title and summary. */
@@ -12,16 +13,7 @@ export const NextStudyCard: FC<{ study: NextStudy; }> = ({ study }) => {
 
   return (
     <Box aria-label="Next case study" as="aside" mt={10}>
-      <Box
-        color="text.muted"
-        fontSize="12px"
-        fontWeight="semibold"
-        letterSpacing="0.08em"
-        mb={4}
-        textTransform="uppercase"
-      >
-        Next case study
-      </Box>
+      <Eyebrow mb={4}>Next case study</Eyebrow>
       <ProjectLink
         _hover={{ borderColor: "accent.subtle" }}
         alignItems="center"

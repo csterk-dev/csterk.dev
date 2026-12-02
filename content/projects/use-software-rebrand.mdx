@@ -1,6 +1,21 @@
 ---
 title: USE Software 2026 Rebrand
 description: A production-quality marketing website and collateral suite for a Queensland-based technology consultancy, built around a full brand refresh, hi-fidelity Figma prototyping, and a Next.js + Chakra UI v3 implementation.
+headline: A clearer brand and website for a Queensland technology consultancy
+standfirst: I led the USE Software rebrand from research through design and development, and extended it to sales collateral.
+summary: "I designed and built the new USE Software website and its two sales brochures, from competitor research through a Figma design system to a Next.js build. It launched in February 2026 and I keep building on it."
+heroImage:
+  src: "/static/images/work/use-software-home.png"
+  alt: "The USE Software home page"
+facts:
+  - label: "My role"
+    value: "Product designer and lead front-end developer"
+  - label: "Scope"
+    value: "Research, brand, website, design system and two brochures"
+  - label: "Launched"
+    value: "February 2026, and still being built on"
+  - label: "Stack"
+    value: "Next.js, TypeScript, Chakra UI v3, Framer Motion and Figma"
 slug: use-software-rebrand
 date: 2026-02-03
 image: "/static/images/og/use-rebrand.png"
@@ -10,166 +25,76 @@ tags:
   - Accessible, performant UI
 ---
 
-# The Mission
+## The problem
 
-I led the complete rebrand of USE Software—a Queensland-based technology consultancy—from market research through design, development, and sales collateral. The goal was to position them as a modern, trustworthy partner in a crowded market while delivering a performant, scalable web presence that reflects their technical capabilities.
+Technology consultancies in South East Queensland tend to rely on jargon-heavy copy, generic stock imagery and unclear service descriptions. For a boutique consultancy like USE Software, that leaves room to be clear, human and focused on outcomes.
 
-<ProjectImage alt="USE Software 2026 rebrand hero mockup" src="/static/images/projects/use-rebrand/use-software-rebrand-frame.png" />
+The brand needed to read as approachable experts, explain two engagement models (Project and Provider), support sales conversations with matching collateral, and show technical capability through the site itself.
 
-<ProjectImage alt="Side-by-side desktop and mobile view of the final website showing responsive design" src="/static/images/projects/use-rebrand/responsive-design.png" showAlt />
+## Five design decisions
 
----
+<Decisions>
 
-## Quick Specs
+<Decision
+  alt="Notes from the competitor review, highlighting patterns across consultancy websites"
+  image="/static/images/projects/use-rebrand/competitive-analysis.png"
+  title="Research before design"
+>
 
-**Role**: Lead Frontend Developer & Product Designer
+I catalogued local and international consultancies in Notion: what they do, how they present it and what makes their sites easy or hard to use. The sites that worked had clear, outcome-focused service descriptions, trust signals up front, a human feel with team profiles and values, and a predictable hierarchy that scanned well on mobile. The ones that failed used jargon, hid their entry points, relied on stock photos and offered no real client outcomes.
 
-**Tech Stack**: Next.js (Pages Router), TypeScript, Chakra UI v3, Framer Motion, Figma
+That became the brief: be the approachable alternative, clear where others are vague and human where others are corporate.
 
-**Timeline**: 6 weeks from research to launch
+</Decision>
 
-**Key Outcomes**:
-- 95+ Lighthouse scores across all metrics (Performance, Accessibility, SEO)
-- Unified design system spanning web and print collateral
-- Research-driven information architecture and competitive positioning
-- CMS-like content architecture for non-technical team updates
+<Decision
+  alt="The Figma design above the finished website"
+  image="/static/images/projects/use-rebrand/figma-vs-live.png"
+  title="Prototype in Figma, then mirror it in tokens"
+>
 
----
+Every page was prototyped in Figma and reviewed with stakeholders in sprints before it was built. In code, Chakra UI v3's token layers follow the Figma library: design tokens for colour, fonts and animation presets, text styles that scale by breakpoint, and component recipes for sections, cards and form fields.
 
-## The Challenge
+</Decision>
 
-Technology consultancies in South East Queensland face a credibility problem. Most sites rely on jargon-heavy copy, generic stock imagery, and unclear service descriptions. For a boutique consultancy like USE Software, this creates an opportunity: **stand out by being clear, human, and outcome-focused**.
+<Decision
+  alt="A replay of the animated hero mid-scroll, with motion blur"
+  image="/static/images/projects/use-rebrand/animated-hero-demo-720.gif"
+  title="Use motion to show how the work runs"
+>
 
-The team needed a brand refresh that would:
-- Position them as approachable experts, not faceless enterprise consultants
-- Clearly communicate their two engagement models (Project vs. Provider)
-- Support sales conversations with cohesive collateral
-- Demonstrate technical capability through the site itself
+The hero is animated, so a visitor arriving from search sees what USE can design. Each section uses an Intersection Observer hook for staggered entrances. In the Our Process section, the six steps highlight in turn as you scroll, so the engagement reads from first conversation to delivery.
 
-<ProjectImage alt="Notion database screenshot showing competitor research framework with sites and links" src="/static/images/projects/use-rebrand/case-study-db.png" showAlt />
+Animation preferences are saved site-wide. A visitor who prefers reduced motion pauses animations once, and the choice carries across pages and later visits.
 
----
+</Decision>
 
-## Strategy & Insights: Finding the Gap
+<Decision title="Treat content as configuration">
 
-I researched 20+ local and international technology consultancies using a structured framework, analysing what they do, how they present it, and what makes their sites easy or hard to use. Each competitor was catalogued in Notion with detailed notes.
+Pages are composed from structured configuration objects. Anyone on the team can update copy, metadata and imagery by editing a config file, without touching layout code.
 
-### What Works (The Do's)
-- **Clear service articulation** with outcome-focused language
-- **Trust signals** upfront (client logos, case studies, certifications)
-- **Humanised brands** (team profiles, values, culture)
-- **Strong information hierarchy** with predictable navigation
-- **Mobile-first UX** with scannable sections and strategic CTAs
+</Decision>
 
-<ProjectImage alt="Screenshot from competitive analysis notes showing highlighting patterns across consultancy websites" src="/static/images/projects/use-rebrand/competitive-analysis.png" showAlt />
+<Decision
+  alt="The Project and Provider brochures laid out side by side"
+  image="/static/images/projects/use-rebrand/project-brochure.png"
+  title="Carry the system into print"
+>
 
-### What Fails (The Don'ts)
-- Jargon-heavy corporate speak ("synergise", "leverage", "optimise")
-- Unclear entry points and confusing navigation
-- Generic stock imagery that undermines credibility
-- Weak mobile experiences and poor visual hierarchy
-- Lack of real outcomes or client stories
+The Project and Provider brochures were designed in the same Figma file as the site, with the same fonts, colours, grids and icons, so they read as part of one brand on screen or on paper. The Project brochure covers time-bound engagements such as MVPs, features and prototypes. The Provider brochure covers ongoing, flexible support.
 
-### Strategic Positioning
-This research became my design brief: USE Software needed to be **the approachable alternative**—clear where others are vague, human where others are corporate, and outcome-driven where others rely on buzzwords.
+I wrote the narrative structure, the mission and values framing and the calls to action. Two of the principal consultants supplied the capabilities, delivery methods, pain points and benefits, so the brochures describe what USE does.
 
----
+</Decision>
 
-## From Canvas to Code: The Design System
+</Decisions>
 
-Inspired by high-end narrative patterns, I implemented a scroll-based journey that guides visitors from problem through solution to contact.
+## Results
 
-### Figma to Final Build
-Every page was prototyped pixel-perfect in Figma before a single line of code was written. I iterated through agile sprints with stakeholders to ensure 100% alignment, reducing downstream rework.
+<ProjectImage alt="A Lighthouse report for the USE Software services page: 92 performance, 87 accessibility, 96 best practices, 100 SEO" src="/static/images/projects/use-rebrand/lighthouse-score.png" showAlt />
 
-<ProjectImage alt="Split-screen comparison showing Figma design (top) and final website implementation (bottom)" src="/static/images/projects/use-rebrand/figma-vs-live.png" showAlt />
+A Lighthouse run on the live Services page scored 92 for performance, 87 for accessibility, 96 for best practices and 100 for SEO. Metadata, Open Graph tags and structured data come from the same configuration as the copy, and analytics run through Google Analytics and Hotjar.
 
-The design system uses **Chakra UI v3's token architecture** as a "Lego brick" approach:
+## What I took from it
 
-| Layer | Purpose | Example |
-|-------|---------|---------|
-| **Design Tokens** | Brand foundations | Colour scales, Barlow/Barlow Condensed fonts, animation presets |
-| **Text Styles** | Responsive typography | `heading/section`, `heading/sub-section` with breakpoint scaling |
-| **Component Recipes** | Reusable patterns | Section layouts, card variants, form fields with slot-based styling |
-
-This architecture mirrors the Figma component library, ensuring pixel-perfect translation from design to code while maintaining scalability.
-
-<ProjectImage alt="Figma design system component variants" src="/static/images/projects/use-rebrand/figma-components.png" showAlt />
-
-### Content-Driven Architecture
-Pages are composed from structured configuration objects—functioning like a **website builder's CMS**. Non-technical team members can update copy, metadata, and imagery by editing simple config files without touching layout code.
-
----
-
-## Interactive Motion: The Show-Stopping Hero
-
-When potential clients land via Google search, they're greeted with a **seamless animated hero** that immediately demonstrates USE Software's capability to design impactful UI/UX.
-
-<ProjectImage alt="Replay of animated hero section mid-scroll with visible motion blur effects" src="/static/images/projects/use-rebrand/animated-hero-demo-720.gif" showAlt />
-
-### Scroll-Based Storytelling
-Each section uses a custom Intersection Observer hook to trigger staggered entrance animations—titles slide up, content fades in with subtle delays, creating a controlled reveal that mirrors high-end narrative design patterns.
-
-The "Our Process" section presents a **scroll-driven progress journey**: as visitors move down the page, each of the six steps highlights in sequence with a progress indicator, giving a clear sense of the engagement flow from first conversation through delivery.
-
-### Accessibility First
-Animation preferences are saved site-wide. Users who prefer reduced motion can pause animations once, and their preference persists across all pages and future visits.
-
----
-
-## Beyond the Web: Unified Brand Collateral
-
-The rebrand extended beyond the website to **Project and Provider brochures**—PDF collateral supporting sales conversations.
-
-### Extending the Design System to Print
-Both brochures were designed in the same Figma file using identical tokens (fonts, colours, grids, iconography), ensuring they feel like a natural extension of the website whether viewed digitally or printed.
-
-<ProjectImage alt="Mockup of Project and Provider brochures laid out side by side showing visual consistency" src="/static/images/projects/use-rebrand/project-brochure.png" showAlt />
-
-### Collaborative Content Development
-Copy and messaging were developed collaboratively:
-- **Chris** (me): Narrative structure, mission/values framing, and CTAs aligned with brand voice
-- **Josh** (Principal Software Consultant): Capabilities, services, and delivery methodologies
-- **Sam** (Principal Data Engineer): Problem statements, pain points, and solution/benefits grounding
-
-This division of ownership ensured the brochures reflected **actual capabilities and methodologies**, not generic marketing language.
-
-### Purpose & Strategy
-- **Project Brochure**: Positions time-bound, outcome-driven engagements (MVPs, features, prototypes)
-- **Provider Brochure**: Frames USE Software as a long-term technology partner for ongoing, flexible support
-
-<ProjectImage alt="Project brochure showing case study and track record" src="/static/images/projects/use-rebrand/project-brochure-2.png" showAlt />
-
----
-
-## Performance & Results
-
-### Lighthouse Scores: 92%+ Across Performance, SEO, & Best Practices
-Throughout development, I monitored and optimised for:
-- **Performance**: 92%+ with fast LCP (Largest Contentful Paint)
-- **Accessibility**: 87%+ ensuring assistive technology support
-- **SEO**: 100%+ with structured data, semantic metadata, and local optimisation
-- **Best Practices**: 96%+ modern web standards compliance
-
-<ProjectImage alt="Lighthouse audit report showing all green scores above 95 for Performance, Accessibility, SEO, and Best Practices" src="/static/images/projects/use-rebrand/lighthouse-score.png" showAlt />
-
-### Technical Implementation Highlights
-- **Atomic design architecture**: Reusable atoms, molecules, and organisms for maintainable, scalable code
-- **SEO architecture**: Content-driven metadata system with Open Graph, structured data (JSON-LD), and local business optimisation for Queensland-based searches
-- **Analytics integration**: Google Analytics and Hotjar for data-driven iteration post-launch
-- **Image optimisation**: Next.js Image with priority loading, explicit dimensions, and meaningful alt text
-
----
-
-## Reflections
-
-### What I Learned
-This project reinforced that **starting with research changes everything**. Understanding the competitive landscape shaped every decision—from navigation labels to motion design to brochure messaging.
-
-### What Sets This Apart
-Most frontend developers don't show print/PDF work. Extending the design system to sales collateral demonstrates I think like a **Product Designer**, not just a developer who implements specs.
-
-The Chakra UI v3 token system proved to be the ideal "Lego brick" approach—centralising styling while keeping components composable and maintainable. Combined with the CMS-like content architecture, the site is **future-proof**: the team can iterate on copy and imagery without destabilising layouts.
-
-### Why It Matters
-This case study showcases a **full-stack rebrand process**: research-led strategy, cross-media design systems, and robust implementation. It's not just a website; it's a cohesive brand experience that positions USE Software exactly where they need to be—approachable, trustworthy, and technically capable.
+Starting with research shaped every later decision, from navigation labels to motion to the brochure messaging. Extending the design system to print kept the brand consistent, and configuration-based content lets the team change copy and imagery without disturbing the layouts.

@@ -4,26 +4,32 @@ import { BASE_URL, SITE_OWNER } from "../../constants/site.config";
 import { absoluteUrl, readingTimeMinutes } from "../../utils/content";
 import { getMDXComponent } from "../../utils/mdx";
 import { outlineFromMarkdown } from "../../utils/slug";
-import { Container } from "../atoms/Container";
-import { JsonLd } from "../atoms/JsonLd";
-import { MDXComponents } from "../atoms/MDXComponents";
+import { Container } from "../ui/Container";
+import { JsonLd } from "../ui/JsonLd";
+import { MDXComponents } from "../mdx/MDXComponents";
+import { ProjectImage } from "../mdx/ProjectImage";
+import { Facts, Summary } from "../case-study/blocks";
 import { CaseStudyHero } from "../case-study/CaseStudyHero";
 import { ContactBanner } from "../case-study/ContactBanner";
 import type { NextStudy } from "../case-study/next-study";
 import { NextStudyCard } from "../case-study/NextStudyCard";
 import { Outline } from "../case-study/Outline";
-import { ProjectHero } from "../molecules/ProjectHero";
+import { ProjectHero } from "./ProjectHero";
+
+export type StudyProps = {
+  headline: string;
+  standfirst: string;
+  summary: string;
+  facts: { label: string; value: string; }[];
+  heroImage: { src: string; alt: string; maxWidth?: string; };
+  nextStudy?: NextStudy;
+};
 
 type ArticleViewProps = {
   title: string;
   description?: string;
-  /** Case studies only: the headline and one-line standfirst shown in the hero in place of the card. */
-  headline?: string;
-  standfirst?: string;
-  /** Set on case studies, which get the case-study hero. Posts keep the card. */
-  caseStudy?: boolean;
-  /** Case studies only: the study to read next, shown under the body. */
-  nextStudy?: NextStudy;
+  /** Set on case studies, which get the case-study hero, summary, facts, contact banner and next study. Posts keep the card. */
+  study?: StudyProps;
   image?: string;
   date?: string;
   tags: string[];
@@ -34,9 +40,9 @@ type ArticleViewProps = {
 };
 
 /** A case study or a writing post: the hero card, then the MDX body. */
-export const ArticleView = ({ title, description, headline, standfirst, caseStudy, nextStudy, image, date, tags, raw, code, path }: ArticleViewProps) => {
+export const ArticleView = ({ title, description, study, image, date, tags, raw, code, path }: ArticleViewProps) => {
   const MDXContent = getMDXComponent(code);
-  const outline = caseStudy ? outlineFromMarkdown(raw) : [];
+  const outline = study ? outlineFromMarkdown(raw) : [];
 
   return (
     <>
@@ -74,11 +80,11 @@ export const ArticleView = ({ title, description, headline, standfirst, caseStud
         }}
       >
         <Box as="article" paddingBottom={16}>
-          {caseStudy ? (
+          {study ? (
             <CaseStudyHero
-              headline={headline}
+              headline={study.headline}
               readingTimeMinutes={readingTimeMinutes(raw)}
-              standfirst={standfirst ?? description}
+              standfirst={study.standfirst}
               tags={tags}
               title={title}
             />
@@ -105,9 +111,16 @@ export const ArticleView = ({ title, description, headline, standfirst, caseStud
               pt={8}
               width="100%"
             >
+              {study ? (
+                <>
+                  <ProjectImage {...study.heroImage} />
+                  <Summary>{study.summary}</Summary>
+                  <Facts items={study.facts} />
+                </>
+              ) : null}
               <MDXContent components={MDXComponents} />
-              {caseStudy ? <ContactBanner /> : null}
-              {nextStudy ? <NextStudyCard study={nextStudy} /> : null}
+              {study ? <ContactBanner /> : null}
+              {study?.nextStudy ? <NextStudyCard study={study.nextStudy} /> : null}
             </Box>
             {outline.length >= 3 ? (
               <Box

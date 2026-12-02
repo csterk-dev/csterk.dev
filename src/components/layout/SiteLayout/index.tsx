@@ -1,6 +1,6 @@
 import { Box } from "@chakra-ui/react";
 import { FC, ReactNode } from "react";
-import { PageFade } from "../../atoms/PageFade";
+import { PageFade } from "../../ui/PageFade";
 import { Footer } from "./Footer";
 import { HeaderNavbar } from "./HeaderNavbar";
 

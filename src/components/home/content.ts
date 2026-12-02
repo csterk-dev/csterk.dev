@@ -109,8 +109,8 @@ export const WORK_FEATURED: WorkItem[] = [
       alt: "Pocket Support home page"
     },
     studyImage: {
-      src: "/static/images/projects/pocket-support/hero-participant-provider.png",
-      alt: "Pocket Support's participant and provider home screens",
+      src: "/static/images/projects/pocket-support/hero-portal-and-app.png",
+      alt: "The Pocket Support provider portal and app",
       fit: "contain"
     },
     href: "/projects/pocket-support",

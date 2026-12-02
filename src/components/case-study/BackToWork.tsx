@@ -5,7 +5,7 @@ import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import type { MouseEvent } from "react";
 import { FiArrowLeft } from "react-icons/fi";
-import { fadeNavigate } from "../atoms/PageFade";
+import { fadeNavigate } from "../ui/PageFade";
 
 /** Returns to the Work section on the home page, fading like the cards do. */
 export const BackToWork = () => {

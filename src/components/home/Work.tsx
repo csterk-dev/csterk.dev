@@ -2,9 +2,10 @@ import { Box, Grid, Heading, Text } from "@chakra-ui/react";
 import { FiExternalLink } from "react-icons/fi";
 import { STERK_LABS_URLS } from "../../constants/site.config";
 import { WORK_FEATURED, WORK_IN_PROGRESS, WORK_MORE, type WorkItem } from "./content";
-import { GoLabel, ProjectLink } from "./ProjectLink";
+import { Eyebrow } from "../ui/Eyebrow";
+import { GoLabel, ProjectLink } from "../ui/ProjectLink";
 import { Laptop } from "./Laptop";
-import { Tag } from "./Tag";
+import { Tag } from "../ui/Tag";
 
 const TagRow = ({ tags }: { tags: string[]; }) => (
   <Box display="flex" flexWrap="wrap" gap={2}>
@@ -219,14 +220,7 @@ export const Work = () => (
             }}
           />
           <Box maxW="560px" position="relative">
-            <Text
-              color="brand.300" fontSize={{
-                base: "12px",
-                lg: "13px" 
-              }} fontWeight="semibold"
-              letterSpacing="0.08em" textTransform="uppercase">
-              My studio
-            </Text>
+            <Eyebrow color="brand.300">My studio</Eyebrow>
             <Heading
               as="h3" color="text.primary" fontFamily="heading"
               fontSize={{

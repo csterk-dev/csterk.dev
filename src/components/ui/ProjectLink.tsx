@@ -5,7 +5,7 @@ import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import type { FC, MouseEvent } from "react";
 import { FiArrowRight, FiExternalLink } from "react-icons/fi";
-import { fadeNavigate } from "../atoms/PageFade";
+import { fadeNavigate } from "./PageFade";
 
 type ProjectLinkProps = BoxProps & {
   /** Internal route or external URL. Without one the card renders as a plain block. */

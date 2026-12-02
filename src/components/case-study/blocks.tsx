@@ -1,8 +1,9 @@
 import { Box, Heading, Text } from "@chakra-ui/react";
 import type { FC, ReactNode } from "react";
-import { ProjectImage } from "../atoms/ProjectImage";
+import { ProjectImage } from "../mdx/ProjectImage";
+import { Eyebrow } from "../ui/Eyebrow";
 
-/** The 40-word version for a skimmer, set apart under the hero. MDX wraps the children in paragraphs, so the box is a div. */
+/** The 40-word version for a skimmer, set apart under the hero. Rendered from frontmatter. */
 export const Summary: FC<{ children: ReactNode; }> = ({ children }) => (
   <Box
     bg="surface.raised"
@@ -16,23 +17,15 @@ export const Summary: FC<{ children: ReactNode; }> = ({ children }) => (
     }}
     py={5}
   >
-    <Text
-      color="accent.primary"
-      fontSize="12px"
-      fontWeight="semibold"
-      letterSpacing="0.08em"
-      textTransform="uppercase"
-    >
-      The short version
-    </Text>
+    <Eyebrow color="accent.primary">The short version</Eyebrow>
     <Box
       color="text.primary"
-      css={{ "& > p": { marginTop: 2 } }}
       fontSize={{
         base: "17px",
         md: "19px"
       }}
       lineHeight={1.55}
+      mt={2}
     >
       {children}
     </Box>
@@ -41,7 +34,7 @@ export const Summary: FC<{ children: ReactNode; }> = ({ children }) => (
 
 type Fact = { label: string; value: string; };
 
-/** A band of labelled facts: role, team, timeline, stack, status. */
+/** A band of labelled facts: role, team, timeline, stack, status. Rendered from frontmatter. */
 export const Facts: FC<{ items: Fact[]; }> = ({ items }) => (
   <Box
     as="dl"
@@ -51,23 +44,14 @@ export const Facts: FC<{ items: Fact[]; }> = ({ items }) => (
     gap={6}
     gridTemplateColumns={{
       base: "repeat(2, minmax(0, 1fr))",
-      md: "repeat(3, minmax(0, 1fr))"
+      md: `repeat(${items.length === 4 ? 2 : 3}, minmax(0, 1fr))`
     }}
     my={10}
     py={6}
   >
     {items.map(({ label, value }) => (
       <Box key={label}>
-        <Box
-          as="dt"
-          color="text.secondary"
-          fontSize="12px"
-          fontWeight="semibold"
-          letterSpacing="0.08em"
-          textTransform="uppercase"
-        >
-          {label}
-        </Box>
+        <Eyebrow as="dt" color="text.secondary">{label}</Eyebrow>
         <Box
           as="dd" color="text.primary" fontSize="15px"
           lineHeight={1.5} mt={1}>

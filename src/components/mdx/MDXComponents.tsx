@@ -1,7 +1,7 @@
 import { Box, Image, Link } from "@chakra-ui/react";
 import NextLink from "next/link";
 import { FC, PropsWithChildren } from "react";
-import { Decision, Decisions, Disclaimer, Facts, Summary } from "../case-study/blocks";
+import { Decision, Decisions, Disclaimer } from "../case-study/blocks";
 import { ProjectImage } from "./ProjectImage";
 
 const LinkWrapper: FC<PropsWithChildren & { href: string; }> = (props) => {
@@ -45,8 +45,6 @@ const InlineIcon: FC<{ src: string; alt?: string }> = (props) => {
 export const MDXComponents: Record<string, FC<any>> = {
   a: LinkWrapper,
   ProjectImage,
-  Summary,
-  Facts,
   Decisions,
   Decision,
   Disclaimer,

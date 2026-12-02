@@ -12,6 +12,11 @@ const postImages = [
   }
 ] as [typeof remarkPostImages, ...unknown[]];
 
+const maxWords = (max: number, field: string) => s.string().refine(
+  text => text.trim().split(/\s+/).length <= max,
+  { message: `${field} must be ${max} words or fewer` }
+);
+
 const mdx = {
   copyLinkedFiles: false,
   remarkPlugins: [postImages, remarkHeadingIds]
@@ -33,8 +38,19 @@ export default defineConfig({
       schema: s.object({
         title: s.string(),
         description: s.string().optional(),
-        headline: s.string().optional(),
-        standfirst: s.string().optional(),
+        headline: s.string(),
+        standfirst: maxWords(25, "standfirst"),
+        summary: maxWords(40, "summary"),
+        heroImage: s.object({
+          src: s.string(),
+          alt: s.string(),
+          maxWidth: s.string().optional()
+        }),
+        facts: s.array(s.object({
+          label: s.string(),
+          value: s.string()
+        })).min(3)
+          .max(6),
         image: s.string().optional(),
         slug: s.string(),
         date: s.isodate().optional(),

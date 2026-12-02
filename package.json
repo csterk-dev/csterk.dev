@@ -15,8 +15,8 @@
     "theme": "chakra typegen src/theme/config.ts",
     "theme:strict": "chakra typegen src/theme/config.ts --strict",
     "theme:watch": "chakra typegen src/theme/config.ts --watch",
-    "chakra:add": "chakra snippet add $npm_config_component --outdir ./src/components/atoms",
-    "chakra:add-all": "chakra snippet add --all --outdir ./src/components/atoms"
+    "chakra:add": "chakra snippet add $npm_config_component --outdir ./src/components/ui",
+    "chakra:add-all": "chakra snippet add --all --outdir ./src/components/ui"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.0.0",

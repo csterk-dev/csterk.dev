@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArticleView } from "../../../components/templates/ArticleView";
+import { ArticleView } from "../../../components/article/ArticleView";
 import { DEFAULT_SEO_CONFIG } from "../../../constants/site.config";
 import { publishedWriting } from "../../../content";
 

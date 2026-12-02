@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects as allProjects } from "@velite";
-import { ArticleView } from "../../../components/templates/ArticleView";
+import { ArticleView } from "../../../components/article/ArticleView";
 import { getNextStudy } from "../../../components/case-study/next-study";
 import { absoluteUrl } from "../../../utils/content";
 
@@ -52,15 +52,19 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
       code={project.code}
       date={project.date ?? undefined}
       description={project.description ?? undefined}
-      headline={project.headline ?? undefined}
       image={project.image ?? undefined}
-      nextStudy={getNextStudy(project.slug)}
       path={`/projects/${project.slug}`}
       raw={project.raw}
-      standfirst={project.standfirst ?? undefined}
+      study={{
+        headline: project.headline,
+        standfirst: project.standfirst,
+        summary: project.summary,
+        facts: project.facts,
+        heroImage: project.heroImage,
+        nextStudy: getNextStudy(project.slug)
+      }}
       tags={project.tags}
       title={project.title}
-      caseStudy
     />
   );
 };
