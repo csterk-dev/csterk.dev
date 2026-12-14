@@ -203,3 +203,14 @@ export const ABOUT_CREDENTIALS = [
     issuer: "Workskills"
   }
 ];
+
+export const TESTIMONIAL = {
+  quote: "Chris understood my vision and brought it to life beautifully.",
+  support: "…his ability to translate my ideas into a cohesive and meaningful digital presence has been invaluable.",
+  name: "Makayla Mutton",
+  role: "Founder and Occupational Therapist, New Leaf Allied Health",
+  logo: {
+    src: "/static/logos/new-leaf-allied-health.svg",
+    alt: "New Leaf Allied Health logo"
+  }
+};
