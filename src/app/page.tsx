@@ -6,6 +6,7 @@ import { Hero } from "../components/home/Hero";
 import { HomeMotion } from "../components/home/HomeMotion";
 import { HowIWork } from "../components/home/HowIWork";
 import { Statement } from "../components/home/Statement";
+import { Testimonial } from "../components/home/Testimonial";
 import { WhereIHelp } from "../components/home/WhereIHelp";
 import { Work } from "../components/home/Work";
 import { Writing } from "../components/home/Writing";
@@ -31,6 +32,7 @@ const Home = () => (
     <HowIWork />
     <Work />
     <About />
+    <Testimonial />
     {hasPublishedWriting ? <Writing posts={[...publishedWriting].sort((a, b) => b.date.localeCompare(a.date)).slice(0, LATEST_POSTS)} /> : null}
     <Contact />
   </>
