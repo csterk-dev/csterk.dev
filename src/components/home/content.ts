@@ -160,16 +160,16 @@ export const WORK_MORE: WorkItem[] = [
     linkLabel: "Read the story"
   },
   {
-    key: "audit-tool",
-    title: "Website audit tool",
-    tags: ["Sterk Labs", "Web", "Tool"],
-    body: "A free tool I built for Sterk Labs that checks a site's speed, accessibility, best practices and SEO, with the results in plain English.",
+    key: "new-leaf",
+    title: "New Leaf Allied Health",
+    tags: ["Sterk Labs", "Web", "Copywriting"],
+    body: "A website for Makayla's occupational therapy practice on the Gold Coast, written to sound like her.",
     image: {
-      src: "/static/images/work/audit.png",
-      alt: "Sterk Labs website audit tool"
+      src: "/static/images/work/new-leaf.png",
+      alt: "New Leaf Allied Health home page"
     },
-    href: "https://audit.sterklabs.com.au",
-    linkLabel: "Try it"
+    href: "https://www.sterklabs.com.au/work/new-leaf-allied-health",
+    linkLabel: "Read the case study on Sterk Labs"
   }
 ];
 
